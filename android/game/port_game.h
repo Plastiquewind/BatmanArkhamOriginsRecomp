@@ -8,25 +8,25 @@
 #include <stdint.h>
 
 /* ------------------------------------------------------------ identity */
-#define PORT_GAME_NAME "Batman: Arkham Origins"                            /* TODO: for logs */
+#define PORT_GAME_NAME "Batman: Arkham Origins"
 /* Android log tag (logcat) and the files the host writes into userdata. */
-#define PORT_LOG_TAG "Origins"                               /* TODO */
-#define PORT_LOG_FILE "arkhamorigins.log"                          /* TODO */
-#define PORT_CRASH_FILE "arkhamorigins-crash.txt"                  /* TODO */
+#define PORT_LOG_TAG "Origins"
+#define PORT_LOG_FILE "arkhamorigins.log"
+#define PORT_CRASH_FILE "arkhamorigins-crash.txt"
 /* The Java package of the game's activity, for JNI names and FindClass: both spellings must match. */
-#define PORT_JAVA_PACKAGE "com/arkhamoriginsrecomp/port"              /* TODO */
-#define PORT_JNI(cls, method) Java_com_arkhamoriginsrecomp_port_##cls##_##method   /* TODO */
+#define PORT_JAVA_PACKAGE "com/arkhamoriginsrecomp/port"
+#define PORT_JNI(cls, method) Java_com_arkhamoriginsrecomp_port_##cls##_##method
 
 /* ------------------------------------------------------- guest layout */
 /* The installation directory as the guest sees it, the executable's folder below it and its name. */
-#define PORT_GAME_ROOT "C:\\Games\\MyGame"                  /* TODO */
-#define PORT_GAME_BIN "Binaries"                            /* TODO */
-#define PORT_GAME_EXE "MyGame.exe"                          /* TODO */
+#define PORT_GAME_ROOT "C:\\Games\\ArkhamOrigins\\SinglePlayer"    /* the Steam install: SinglePlayer and Online folders */
+#define PORT_GAME_BIN "Binaries\\Win32"                    /* BatmanOrigins.exe sits here */
+#define PORT_GAME_EXE "BatmanOrigins.exe"                    /* Steam build, still SteamStub-wrapped */
 #define PORT_GAME_EXE_PATH PORT_GAME_ROOT "\\" PORT_GAME_BIN "\\" PORT_GAME_EXE
 /* The arguments after the executable when nothing else gives a command line. */
-#define PORT_GAME_ARGS ""                                   /* TODO */
+#define PORT_GAME_ARGS ""                                   /* TODO: the launch arguments, if any */
 /* The game's data and userdata when no launcher passes folders (the command-line build). */
-#define PORT_GAME_STORAGE "/sdcard/ArkhamOrigins"                  /* TODO */
+#define PORT_GAME_STORAGE "/sdcard/ArkhamOrigins"
 
 /* ---------------------------------------------------------- platform */
 #define PORT_STEAM_APP_ID 209000u                              /* Steam app id of Batman: Arkham Origins */

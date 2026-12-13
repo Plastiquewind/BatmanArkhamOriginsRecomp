@@ -56,9 +56,9 @@
           "title": "Game data",
           "folder": "{storage}/game",
           "fixed": false,
-          "marker": "TODO/MyGame.exe",
+          "marker": "SinglePlayer/Binaries/Win32/BatmanOrigins.exe",
           "required": [
-            "TODO/MyGame.exe"
+            "SinglePlayer/Binaries/Win32/BatmanOrigins.exe"
           ],
           "mount": true
         }
@@ -149,6 +149,6 @@
     }
   ],
   "hints": {
-    "gameFiles": "TODO: which folder of the installed PC game to choose."
+    "gameFiles": "The Batman Arkham Origins folder from Steam, the one that holds SinglePlayer and Online."
   }
 }
