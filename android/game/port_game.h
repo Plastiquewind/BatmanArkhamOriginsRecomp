@@ -8,14 +8,14 @@
 #include <stdint.h>
 
 /* ------------------------------------------------------------ identity */
-#define PORT_GAME_NAME "My Game"                            /* TODO: for logs */
+#define PORT_GAME_NAME "Batman: Arkham Origins"                            /* TODO: for logs */
 /* Android log tag (logcat) and the files the host writes into userdata. */
-#define PORT_LOG_TAG "MyGame"                               /* TODO */
-#define PORT_LOG_FILE "mygame.log"                          /* TODO */
-#define PORT_CRASH_FILE "mygame-crash.txt"                  /* TODO */
+#define PORT_LOG_TAG "Origins"                               /* TODO */
+#define PORT_LOG_FILE "arkhamorigins.log"                          /* TODO */
+#define PORT_CRASH_FILE "arkhamorigins-crash.txt"                  /* TODO */
 /* The Java package of the game's activity, for JNI names and FindClass: both spellings must match. */
-#define PORT_JAVA_PACKAGE "com/example/port"              /* TODO */
-#define PORT_JNI(cls, method) Java_com_example_port_##cls##_##method   /* TODO */
+#define PORT_JAVA_PACKAGE "com/arkhamoriginsrecomp/port"              /* TODO */
+#define PORT_JNI(cls, method) Java_com_arkhamoriginsrecomp_port_##cls##_##method   /* TODO */
 
 /* ------------------------------------------------------- guest layout */
 /* The installation directory as the guest sees it, the executable's folder below it and its name. */
@@ -26,10 +26,10 @@
 /* The arguments after the executable when nothing else gives a command line. */
 #define PORT_GAME_ARGS ""                                   /* TODO */
 /* The game's data and userdata when no launcher passes folders (the command-line build). */
-#define PORT_GAME_STORAGE "/sdcard/MyGame"                  /* TODO */
+#define PORT_GAME_STORAGE "/sdcard/ArkhamOrigins"                  /* TODO */
 
 /* ---------------------------------------------------------- platform */
-#define PORT_STEAM_APP_ID 0u                                /* TODO: the Steam app id, 0 without Steam */
+#define PORT_STEAM_APP_ID 209000u                              /* Steam app id of Batman: Arkham Origins */
 /* Stack of guest threads. Large lifted bodies compiled without optimisation need more. */
 #define PORT_HOST_STACK_SIZE (64u << 20)
 /* 1: Turnip renders in sysmem unless the player's turnip-flags.txt says "gmem". */

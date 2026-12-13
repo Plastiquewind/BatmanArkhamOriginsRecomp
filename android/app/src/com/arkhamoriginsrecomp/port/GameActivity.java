@@ -1,4 +1,4 @@
-package com.example.port;
+package com.arkhamoriginsrecomp.port;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -15,7 +15,7 @@ import android.widget.TextView;
 import java.io.File;
 import java.io.IOException;
 
-import com.example.port.launcher.Launch;
+import com.arkhamoriginsrecomp.port.launcher.Launch;
 import port.app.FpsCounter;
 import port.app.FpsOverlay;
 import port.app.SystemInfo;
