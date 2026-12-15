@@ -6,6 +6,7 @@ typedef void_fn recomp_func_t;
 int steam_answer(const char *iface, const char *method, uint32_t args, uint32_t ret_ptr, uint32_t *eax,
                  uint32_t *edx);
 static uint32_t hle_shim_va(const char *iface, recomp_func_t fn) { return void_thunk(fn, iface); }
+uint64_t steam_call_result_post(int callback, const void *payload, uint32_t size);   /* steam_callbacks.c */
 int steam_storage_answer(const char *method, uint32_t args, uint32_t *eax, uint32_t *edx);   /* steam_storage.c */
 #define APP_ID 209000u                        /* Batman: Arkham Origins */
 static const uint64_t STEAM_ID = 76561197960287930ull;
@@ -1799,6 +1800,26 @@ int steam_answer(const char *iface, const char *m, uint32_t args, uint32_t ret_p
     if (!strcmp(iface, "SteamUser")) {
         if (!strcmp(m, "BLoggedOn")) { *eax = 1; return 1; }
         if (!strcmp(m, "GetHSteamUser")) { *eax = 1; return 1; }
+        /* The WB ID sign-in asks for an encrypted app ticket. Any failure (no connection, no ticket) makes the game
+           show "Unable to connect to Steam" over the main menu, and an unanswered request keeps it "busy" for about
+           half a minute. So the request succeeds at once (EncryptedAppTicketResponse_t, k_iSteamUserCallbacks + 54,
+           with k_EResultOK) and GetEncryptedAppTicket hands out a placeholder ticket. It never leaves the device:
+           the sign-in's host lookups fail (android/game/network_offline.c) and it gives up quietly, as on a PC
+           that cannot reach WB's servers. */
+        if (!strcmp(m, "RequestEncryptedAppTicket")) {
+            int32_t ok = 1;
+            uint64_t call = steam_call_result_post(154, &ok, sizeof ok);
+            *eax = (uint32_t)call; *edx = (uint32_t)(call >> 32);
+            return 1;
+        }
+        if (!strcmp(m, "GetEncryptedAppTicket")) {   /* (void *pTicket, int cbMaxTicket, uint32 *pcbTicket) */
+            uint32_t ticket = MEM32(args), max = MEM32(args + 4), length = MEM32(args + 8), size = 64;
+            if (!ticket || !length || max < size) { *eax = 0; return 1; }
+            for (uint32_t i = 0; i < size; i++) MEM8(ticket + i) = (uint8_t)i;
+            MEM32(length) = size;
+            *eax = 1;
+            return 1;
+        }
     }
     if (!strcmp(iface, "SteamApps")) {
         if (!strcmp(m, "BIsSubscribed") || !strcmp(m, "BIsSubscribedApp") || !strcmp(m, "BIsDlcInstalled")) {
@@ -1830,11 +1851,8 @@ static void steam_init(void) { void_log("[steam] SteamAPI_Init: a fake Steam (st
 static void steam_zero(void) { RET(0, 0); }
 static const void_shim steam_init_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_Init", 0, steam_init };
 static const void_shim steam_SteamAPI_Shutdown_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_Shutdown", 0, steam_zero };
-static const void_shim steam_SteamAPI_RunCallbacks_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_RunCallbacks", 0, steam_zero };
 static const void_shim steam_SteamAPI_RegisterCallback_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_RegisterCallback", 0, steam_zero };
 static const void_shim steam_SteamAPI_UnregisterCallback_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_UnregisterCallback", 0, steam_zero };
-static const void_shim steam_SteamAPI_RegisterCallResult_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_RegisterCallResult", 0, steam_zero };
-static const void_shim steam_SteamAPI_UnregisterCallResult_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_UnregisterCallResult", 0, steam_zero };
 static const void_shim steam_SteamGameServer_Init_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamGameServer_Init", 0, steam_zero };
 static const void_shim steam_SteamGameServer_Shutdown_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamGameServer_Shutdown", 0, steam_zero };
 static const void_shim steam_SteamGameServer_RunCallbacks_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamGameServer_RunCallbacks", 0, steam_zero };

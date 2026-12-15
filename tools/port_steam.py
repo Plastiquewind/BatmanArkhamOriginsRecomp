@@ -38,6 +38,7 @@ NL = chr(10)
 hook = "int steam_answer(const char *iface, const char *m, uint32_t args, uint32_t ret_ptr, uint32_t *eax, uint32_t *edx) {" + NL
 assert hook in ans
 ans = ans.replace(hook, hook + '    if (!strcmp(iface, "SteamRemoteStorage") && steam_storage_answer(m, args, eax, edx)) return 1;' + NL, 1)
+head += "uint64_t steam_call_result_post(int callback, const void *payload, uint32_t size);   /* steam_callbacks.c */" + NL
 head += "int steam_storage_answer(const char *method, uint32_t args, uint32_t *eax, uint32_t *edx);   /* steam_storage.c */" + NL
 consts = re.search(r'#define APP_ID.*?\n(static const uint64_t STEAM_ID.*?\n)', answers, re.S)[0]
 exports = '''
@@ -46,8 +47,8 @@ static void steam_init(void) { void_log("[steam] SteamAPI_Init: a fake Steam (st
 static void steam_zero(void) { RET(0, 0); }
 static const void_shim steam_init_shim VOID_SHIM_SECTION = { "steam_api.dll", "SteamAPI_Init", 0, steam_init };
 '''
-for name in ("SteamAPI_Shutdown", "SteamAPI_RunCallbacks", "SteamAPI_RegisterCallback", "SteamAPI_UnregisterCallback",
-             "SteamAPI_RegisterCallResult", "SteamAPI_UnregisterCallResult", "SteamGameServer_Init",
+# SteamAPI_RunCallbacks and the call results are android/game/steam_callbacks.c.
+for name in ("SteamAPI_Shutdown", "SteamAPI_RegisterCallback", "SteamAPI_UnregisterCallback", "SteamGameServer_Init",
              "SteamGameServer_Shutdown", "SteamGameServer_RunCallbacks"):
     exports += f'static const void_shim steam_{name}_shim VOID_SHIM_SECTION = {{ "steam_api.dll", "{name}", 0, steam_zero }};\n'
 out = head + consts + body + "\n" + ans + exports
