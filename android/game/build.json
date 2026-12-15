@@ -7,12 +7,15 @@
     "optnone_lines / optnone_default: bodies longer than this many lines compile without optimisation.",
     "x87_slot_modules: lifted modules whose x87 stack goes into C locals (leave empty until proven)."
   ],
-  "library": "game",
-  "apk": "game.apk",
-  "edition": "game",
+  "library": "arkhamorigins",
+  "apk": "arkhamorigins.apk",
+  "edition": "arkhamorigins",
   "optnone_lines": {},
   "optnone_default": 12000,
   "x87_slot_modules": [],
-  "wraps": {},
+  "wraps": {
+    "sub_3609E9B0": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)",
+    "sub_3613F010": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)"
+  },
   "same_unit_wraps": []
 }

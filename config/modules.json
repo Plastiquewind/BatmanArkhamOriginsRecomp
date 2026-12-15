@@ -1,4 +1,450 @@
 {
-  "modules": [
-  ]
+   "modules": [
+      {
+         "name": "origins",
+         "file": "BatmanOrigins.exe",
+         "sha256": "1990aa6d77312d6276729e8ab463d1cc6db937cdea24b50be6ad5e076e3e6d5a",
+         "base": "0x400000",
+         "exe": true,
+         "path": "SinglePlayer/Binaries/Win32/BatmanOrigins.exe",
+         "source": "unpacked",
+         "jump_tables": [
+            {
+               "address": "0xfb82d8",
+               "first_index": 0,
+               "count": 768,
+               "sha256": "2ac775742993307869186f84c3648b8483eedb35c0820dceafb002ce4e877e8b",
+               "note": "decoder sub_00FB2F00: index = byte + 0x000/0x100/0x200, bounded by cmp edx, 0x2ff; the decoder bounds only the byte (256)"
+            }
+         ],
+         "false_starts_note": "Catalog starts inside a switch's case span that nothing calls or points to: they split the switch function and leave its cases unlifted (0xfb30d5 trapped in the decoder at 0xfb2f00). tools/make_origins_catalog.py drops them.",
+         "false_starts": [
+            "0x443e80",
+            "0x443f0e",
+            "0x443f34",
+            "0x444150",
+            "0x444545",
+            "0x444646",
+            "0x444704",
+            "0x5c1000",
+            "0x622079",
+            "0x6531f8",
+            "0xa78e4a",
+            "0xafffba",
+            "0xb00000",
+            "0xb00003",
+            "0xb00018",
+            "0xb0001b",
+            "0xb0003f",
+            "0xb00052",
+            "0xb00066",
+            "0xb00073",
+            "0xb0008a",
+            "0xb0008c",
+            "0xb00097",
+            "0xb0009c",
+            "0xb000a0",
+            "0xb000a6",
+            "0xb000be",
+            "0xb000cc",
+            "0xb000eb",
+            "0xc16000",
+            "0xed0c28",
+            "0xf8b884",
+            "0xfaa53c",
+            "0xfb3000",
+            "0xfb3318",
+            "0xfb3430",
+            "0xfb347d",
+            "0xfb34c5",
+            "0xfb350d",
+            "0x1027947",
+            "0x1028b12",
+            "0x11633b8",
+            "0x116776a",
+            "0x1167abd",
+            "0x1167be8",
+            "0x1168250",
+            "0x1169cf1",
+            "0x11712c5",
+            "0x1185241",
+            "0x118524e"
+         ]
+      },
+      {
+         "name": "msvcr100",
+         "file": "msvcr100.dll",
+         "sha256": "1221a09484964a6f38af5e34ee292b9afefccb3dc6e55435fd3aaf7c235d9067",
+         "base": "0x78aa0000",
+         "exe": false,
+         "path": "msvcr100.dll",
+         "source": "Microsoft.VC100.CRT/msvcr100.dll",
+         "jump_tables": [
+            {
+               "address": "0x78aa213c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "d43f41e5bc9c5ddd3c28c06dff1be3525615d0e8649d3c8b4d6a956de547b37a"
+            },
+            {
+               "address": "0x78aa25bc",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "2753a0e6fc6e953fad2c772d33959fd12fe20d3e5e59aff1dda9c488178925e1"
+            }
+         ],
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound."
+      },
+      {
+         "name": "msvcp100",
+         "file": "msvcp100.dll",
+         "sha256": "a3ba6421991241bea9c8334b62c3088f8f131ab906c3cc52113945d05016a35f",
+         "base": "0x78050000",
+         "exe": false,
+         "path": "msvcp100.dll",
+         "source": "Microsoft.VC100.CRT/msvcp100.dll"
+      },
+      {
+         "name": "physxloader",
+         "file": "PhysXLoader.dll",
+         "sha256": "705b9cee09e61f4feb3102e624ff97033f30ad8111f1d056ed739080ad79c746",
+         "base": "0x30000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/PhysXLoader.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "PhysXLoader.dll",
+            "rebased_sha256": "2ea1c00d87c29cf866a6ce56a71158d703dd7336eae5d3a30c884b258bfd400a"
+         },
+         "jump_tables": [
+            {
+               "address": "0x300071ec",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "8e2ef7f79f780e77c053083c5ed6a5c30317d56d3742b7e3450de7a3c657af5f"
+            }
+         ],
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound."
+      },
+      {
+         "name": "ncharacter",
+         "file": "NxCharacter.dll",
+         "sha256": "b2b9a1f771f0362555eb5503f035aed488b2b30cc826bd853bb428e9c58ad1f9",
+         "base": "0x31000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/NxCharacter.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "NxCharacter.dll",
+            "rebased_sha256": "db9208aa05136f4796f8a1c5415658c4b72e21cb128c16dd0380260db41764f0"
+         },
+         "jump_tables": [
+            {
+               "address": "0x310079ec",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "0d8e44bc810a10ea0b5ca3195aabc5d6a3c541c4b4ce82822a403213dceccd01"
+            },
+            {
+               "address": "0x3100809c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "24c5d8ddc23b22fda3cda715f74ff77bc2f807ee68155d260bb80e035d600b39"
+            }
+         ],
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound."
+      },
+      {
+         "name": "physxcooking",
+         "file": "PhysXCooking.dll",
+         "sha256": "8287c34babf222bd4b94a133d3ed3495bdad5c6a662228c30fa7799ac02b4157",
+         "base": "0x32000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/PhysXCooking.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "PhysXCooking.dll",
+            "rebased_sha256": "68f8547da56295ddfb21da5555fefab1e28983349a9f9dc16c164bb5a009bd16"
+         },
+         "jump_tables": [
+            {
+               "address": "0x32005fec",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "222a3d7f6ea5a865973a47c10c04591ffaa79e61784972cb99611a47f4f6382d"
+            },
+            {
+               "address": "0x3200b9cc",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "1ce3f1ea76ec810f5ab61402b25b9bd59a9771ca9c7833e0782eb5b4df342734"
+            }
+         ],
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound."
+      },
+      {
+         "name": "physxextensions",
+         "file": "PhysXExtensions.dll",
+         "sha256": "c31c2446e893c6c640cac84ea8a7d663af566f74eeb50ebf7e489907b3277037",
+         "base": "0x33000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/PhysXExtensions.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "PhysXExtensions.dll",
+            "rebased_sha256": "4d781cca2089c03ddf7f0051125bccafa7535685333e3e8c15e2aa7d941adab6"
+         },
+         "jump_tables": [
+            {
+               "address": "0x3300c770",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "50059c4f1c8491df4709bc2c92e5432c3c3558f59696c9959446eca43570654a"
+            },
+            {
+               "address": "0x33015020",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "b1b7b6601da63f5cff120c79455fde86dff46aa4e0d985c4452884df26be690f"
+            }
+         ],
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound."
+      },
+      {
+         "name": "physxcore",
+         "file": "PhysXCore.dll",
+         "sha256": "299a0acf87668db699c59b1cf4afa70ae8a62db98883c0c7ce23b8769002ea8a",
+         "base": "0x34000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/PhysXCore.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "PhysXCore.dll",
+            "rebased_sha256": "9bdcc3e351a22b70f8c4598a1240a477c46c7f1badbc04f4420b8b27c615926b"
+         },
+         "jump_tables": [
+            {
+               "address": "0x34047a8c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "8432a9fe7adb838600e53527d5264d63f81296143fdaef789b15ea56b0fcf58d"
+            },
+            {
+               "address": "0x3404d70c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "e4f85f3b83f6ab9ab532dbe3a81a254f0f5c9b51723640a6b7cb48ff1ec47ba0"
+            }
+         ],
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound."
+      },
+      {
+         "name": "apexframework",
+         "file": "ApexFrameworkCHECKED_x86.dll",
+         "sha256": "071ba7e13b5b812f9f91c304956b01658634d1be79232a1dcab290c9ce886acd",
+         "base": "0x35000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/ApexFrameworkCHECKED_x86.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "ApexFrameworkCHECKED_x86.dll",
+            "rebased_sha256": "d5f026eb76fdceb7d181fb315995fd67d71b1be3704a5bc7d27c186b32eef2df"
+         },
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound.",
+         "jump_tables": [
+            {
+               "address": "0x350f209c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "378a8131450a09588ee0d1d6fafa1bad504288f6207075be8b282d0ba4d4d01c"
+            },
+            {
+               "address": "0x350f387c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "32e0ee32ff7867310111e0e20e9fdd5aa87af4fbe495f43c8c615a32ef1defac"
+            }
+         ]
+      },
+      {
+         "name": "apexclothing",
+         "file": "APEX_ClothingCHECKED_x86.dll",
+         "sha256": "65d129ecc005cfe312b8f6b6e07a1b56a86e526f1252d9a3514077acbdeb0829",
+         "base": "0x36000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/APEX_ClothingCHECKED_x86.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "APEX_ClothingCHECKED_x86.dll",
+            "rebased_sha256": "6c218e3f0b30434c3bfdda020008c11cf3523f3f9848eff6c10fc747b7b4f61c"
+         },
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound.",
+         "jump_tables": [
+            {
+               "address": "0x36043c94",
+               "first_index": -4,
+               "count": 12,
+               "sha256": "ded18c15d2a53238c6793a94883af31170c7c15f6688b57d495e9fa1525e898c"
+            },
+            {
+               "address": "0x36043ca4",
+               "first_index": -8,
+               "count": 12,
+               "sha256": "ded18c15d2a53238c6793a94883af31170c7c15f6688b57d495e9fa1525e898c"
+            },
+            {
+               "address": "0x3610c36c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "9d6693ff4f0b32b4b071411f77555f2af84408edbe9c3a5588fac2a3429c542e"
+            },
+            {
+               "address": "0x3610d60c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "89c4e65affc5da845b364984f0d88476b62edca9e36bc14a50d778db3620c04a"
+            }
+         ]
+      },
+      {
+         "name": "apexdestructible",
+         "file": "APEX_DestructibleCHECKED_x86.dll",
+         "sha256": "1baa53bda981f977cb25fde78cf812f750fa01e58d08573c0a281635df873820",
+         "base": "0x37000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/APEX_DestructibleCHECKED_x86.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "APEX_DestructibleCHECKED_x86.dll",
+            "rebased_sha256": "e95a08de19b1d97bd2417858d984b362ce9f01abffccbbed2a08ba7fbd5f4024"
+         },
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound.",
+         "jump_tables": [
+            {
+               "address": "0x3711277c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "f8a685b4bc8ab9c38043703344afa80237dde8e8297b94adc4c2ffa9a125d95b"
+            },
+            {
+               "address": "0x37112ecc",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "3918fd4d90e8cd16d326738461691ce84a69508f3374234346c88a81a951862f"
+            }
+         ]
+      },
+      {
+         "name": "apexlegacy",
+         "file": "APEX_LegacyCHECKED_x86.dll",
+         "sha256": "bce9a7a9743e1e42481d53587b79503673154676c0e6e878c80e7f2bce990e3b",
+         "base": "0x38000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/APEX_LegacyCHECKED_x86.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "APEX_LegacyCHECKED_x86.dll",
+            "rebased_sha256": "99d4be08207fd09cccc2acec9050c1301e93723f1f665c6aa2df1200315708ae"
+         },
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound.",
+         "jump_tables": [
+            {
+               "address": "0x3817c1cc",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "f0099905db1597ff1115e06708448435dfc1d2ec65f6a0214dd158b09e0ecadd"
+            },
+            {
+               "address": "0x3817e79c",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "602acd637deb19ef87cb96521cc077a88e39f4bbd43577c24f353e3e7bc7464e"
+            }
+         ]
+      },
+      {
+         "name": "apexparticles",
+         "file": "APEX_ParticlesCHECKED_x86.dll",
+         "sha256": "6d56e547fe851981af47453672534909a477427b6ee2bfd22dd718fc0caa0a0f",
+         "base": "0x39000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/APEX_ParticlesCHECKED_x86.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "APEX_ParticlesCHECKED_x86.dll",
+            "rebased_sha256": "9bbbe385c0c3b18e16766aeee9d32996dc7f2266928a2817272acb0567591a62"
+         },
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound.",
+         "jump_tables": [
+            {
+               "address": "0x3916a4ac",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "55ca4fa5ff05d3f5ef1997259f9336b51a2c9ccf8942bae70c45d81eb1a56101"
+            },
+            {
+               "address": "0x3916bfcc",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "330ca4a48afeb430ab1610e9ab50a6715853356f0a144c393e025829b6382867"
+            }
+         ]
+      },
+      {
+         "name": "apexturbulencefs",
+         "file": "APEX_TurbulenceFSCHECKED_x86.dll",
+         "sha256": "67ddb173b4d8d5207c7e9bb51c06c9df0d70f8590ba9d1dab8e6e8e1f2c7a4bf",
+         "base": "0x3a000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/APEX_TurbulenceFSCHECKED_x86.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "APEX_TurbulenceFSCHECKED_x86.dll",
+            "rebased_sha256": "f8663fb6971f950a2a4c8386d63839090c765faef41d4fd41bae1465c436c5a0"
+         },
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound.",
+         "jump_tables": [
+            {
+               "address": "0x3a07f9ec",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "c6648bd1370e22f8a892b5ae0fd670ffc0e64de3e8fe5ca7dd722e91b8329873"
+            },
+            {
+               "address": "0x3a080ddc",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "d1c29b80344057c7b4bc41135ef78352293ee9df74b7fa98ace9a6d33f156c6c"
+            }
+         ]
+      },
+      {
+         "name": "apexframeworklegacy",
+         "file": "APEX_Framework_Legacy_x86.dll",
+         "sha256": "4bbdf89c101bbbc1c0bcda5370860121bd0ee3866e828530aa2931e7943e28a6",
+         "base": "0x3b000000",
+         "exe": false,
+         "path": "SinglePlayer/Binaries/Win32/APEX_Framework_Legacy_x86.dll",
+         "source": "Steam install, SinglePlayer/Binaries/Win32 (copy in game_pc/)",
+         "rebase_from": {
+            "original": "APEX_Framework_Legacy_x86.dll",
+            "rebased_sha256": "a248fcc35126f2c52c174cf7b389d4be7a0a48ca6f0316ceefa88d11a96bd023"
+         },
+         "jump_tables_note": "Static CRT memcpy/memmove tail tables: indexed by a negative count (-7..0), below the decoder's bound.",
+         "jump_tables": [
+            {
+               "address": "0x3b015b20",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "154fabf2dfd6d5c08e1d52960fdc600c481d7910390972ffc93c1dc91882f979"
+            },
+            {
+               "address": "0x3b024b20",
+               "first_index": -7,
+               "count": 8,
+               "sha256": "43793216d200b45d3acb34e7a769d23df60dc3f3d1ece630b4360e6f6dbd1dfa"
+            }
+         ]
+      }
+   ]
 }
