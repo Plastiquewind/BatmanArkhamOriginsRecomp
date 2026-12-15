@@ -15,7 +15,10 @@
   "x87_slot_modules": [],
   "wraps": {
     "sub_3609E9B0": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)",
-    "sub_3613F010": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)"
+    "sub_3613F010": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)",
+    "sub_00BC49B0": "scaleform_prompts.c: Scaleform's input entry, whose gamepad flag picks the button prompts"
   },
-  "same_unit_wraps": []
+  "same_unit_wraps": [
+    "sub_00BC49B0"
+  ]
 }

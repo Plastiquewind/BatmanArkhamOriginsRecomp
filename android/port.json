@@ -146,6 +146,54 @@
           }
         }
       ]
+    },
+    {
+      "key": "touch_controls",
+      "page": "controls",
+      "type": "choice",
+      "default": "auto",
+      "title": {
+        "en": "On-screen controls"
+      },
+      "hint": {
+        "en": "When to show the on-screen gamepad. Auto hides it while a physical controller is in use. It is never shown in the main menu or the pause menu, which take touches either way."
+      },
+      "choices": [
+        {
+          "value": "auto",
+          "title": {
+            "en": "Auto (hide while a controller is in use)"
+          }
+        },
+        {
+          "value": "visible",
+          "title": {
+            "en": "Always visible"
+          }
+        },
+        {
+          "value": "hidden",
+          "title": {
+            "en": "Always hidden"
+          }
+        }
+      ]
+    },
+    {
+      "key": "touch_controls_alpha",
+      "page": "controls",
+      "type": "range",
+      "default": 100,
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "title": {
+        "en": "On-screen controls opacity"
+      },
+      "hint": {
+        "en": "Opacity of the on-screen controls; 100% is fully visible."
+      }
     }
   ],
   "hints": {

@@ -5,14 +5,13 @@ import android.view.InputEvent;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 
-/** A physical gamepad and the touch screen, as the game reads them on Windows.
+/** A physical gamepad, as the game reads it on Windows; the touch screen is TouchPad's.
  *
  *  The gamepad is XInput controller 0 (GameActivity.nativeGamepad; the host's xinput.c reports it), in the menus as
  *  well as in play: the game reads XInput everywhere and shows the pad's buttons when it sees one. An attached pad
  *  is announced before the title screen, which asks once whether a pad is connected ("Press START", else "Click to
- *  Start"), and the game only polls pads it has already seen connected.
- *
- *  A finger on the screen is the mouse: its position is the cursor and touching is the left button. */
+ *  Start"), and the game only polls pads it has already seen connected. Each deliberate
+ *  use is told to TouchPad (PadUse), which hides the on-screen pad while a controller is in use. */
 final class GameInput {
     private static final int PAD_UP = 0x0001, PAD_DOWN = 0x0002, PAD_LEFT = 0x0004, PAD_RIGHT = 0x0008;
 
@@ -20,7 +19,16 @@ final class GameInput {
        triggers and digital L2/R2. */
     private int padKeys, padHat;
     private float padX, padY, padRX, padRY, padLT, padRT, padKeyLT, padKeyRT;
-    private boolean padPresent, touching;
+    private boolean padPresent;
+
+    /** Told when a controller is really used (a button pressed, a stick or trigger moved well past its rest),
+     *  with the device's id. */
+    interface PadUse { void used(int deviceId); }
+    private PadUse padUse;
+    void setPadUse(PadUse listener) { padUse = listener; }
+    private void padUsed(InputEvent event) {
+        if (padUse != null && controllerDevice(event.getDevice())) padUse.used(event.getDeviceId());
+    }
 
     static boolean gamepad(InputEvent event) {
         int source = event.getSource();
@@ -75,6 +83,7 @@ final class GameInput {
         else return false;
         padPresent = true;
         padSubmit();
+        if (down) padUsed(event);
         return true;
     }
 
@@ -91,6 +100,8 @@ final class GameInput {
         padHat = (hatX < -.5f ? PAD_LEFT : hatX > .5f ? PAD_RIGHT : 0) | (hatY < -.5f ? PAD_UP : hatY > .5f ? PAD_DOWN : 0);
         padPresent = true;
         padSubmit();
+        float most = Math.max(Math.max(Math.abs(padX), Math.abs(padY)), Math.max(Math.abs(padRX), Math.abs(padRY)));
+        if (padHat != 0 || most >= .5f || padLT >= .5f || padRT >= .5f) padUsed(event);   /* not a sensor's drift */
         return true;
     }
 
@@ -104,37 +115,38 @@ final class GameInput {
         padKeys = padHat = 0;
         padX = padY = padRX = padRY = padLT = padRT = padKeyLT = padKeyRT = 0;
         if (padPresent) { padPresent = attached(); GameActivity.nativeGamepad(padPresent, 0, 0, 0, 0, 0, 0, 0); }
-        if (touching) { touching = false; GameActivity.nativeButton(false); }
-    }
-
-    /** The first finger as the mouse, in 0..1 of the view: true when it was used. */
-    boolean touch(MotionEvent event, int width, int height) {
-        if (width <= 0 || height <= 0 || (event.getSource() & InputDevice.SOURCE_TOUCHSCREEN) != InputDevice.SOURCE_TOUCHSCREEN)
-            return false;
-        int action = event.getActionMasked();
-        if (action != MotionEvent.ACTION_DOWN && action != MotionEvent.ACTION_MOVE
-            && action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL) return true;
-        GameActivity.nativePointer(event.getX(0) / width, event.getY(0) / height, false);
-        if (action == MotionEvent.ACTION_DOWN && !touching) { touching = true; GameActivity.nativeButton(true); }
-        else if ((action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) && touching) {
-            touching = false;
-            GameActivity.nativeButton(false);
-        }
-        return true;
     }
 
     /** Whether a physical gamepad or joystick is attached. Fingerprint sensors that report a joystick source
      *  are not controllers. */
     static boolean attached() {
-        for (int id : InputDevice.getDeviceIds()) {
-            InputDevice device = InputDevice.getDevice(id);
-            if (device == null || device.isVirtual()) continue;
-            String name = device.getName() == null ? "" : device.getName().toLowerCase(java.util.Locale.ROOT);
-            if (name.contains("fingerprint") || name.startsWith("uinput-fpc") || name.startsWith("uinput-goodix")) continue;
-            int sources = device.getSources();
-            if ((sources & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
-                || (sources & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) return true;
-        }
+        for (int id : InputDevice.getDeviceIds()) if (controllerDevice(InputDevice.getDevice(id))) return true;
         return false;
+    }
+
+    static boolean controllerDevice(InputDevice device) {
+        if (device == null || device.isVirtual()) return false;
+        String name = device.getName() == null ? "" : device.getName().toLowerCase(java.util.Locale.ROOT);
+        if (name.contains("fingerprint") || name.startsWith("uinput-fpc") || name.startsWith("uinput-goodix")) return false;
+        int sources = device.getSources();
+        return (sources & InputDevice.SOURCE_GAMEPAD) == InputDevice.SOURCE_GAMEPAD
+            || (sources & InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK;
+    }
+
+    /** A real gamepad, not a built-in device that merely reports a gamepad or joystick source: it has A and B
+     *  buttons and a stick. Such a pad hides the touch controls from the start (a handheld's built-in pad);
+     *  anything less counts only once it is used. */
+    static boolean fullGamepad(InputDevice device) {
+        if (!controllerDevice(device) || (device.getSources() & InputDevice.SOURCE_GAMEPAD) != InputDevice.SOURCE_GAMEPAD) return false;
+        boolean[] keys = device.hasKeys(KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_BUTTON_B);
+        return keys.length == 2 && keys[0] && keys[1]
+            && device.getMotionRange(MotionEvent.AXIS_X, InputDevice.SOURCE_JOYSTICK) != null
+            && device.getMotionRange(MotionEvent.AXIS_Y, InputDevice.SOURCE_JOYSTICK) != null;
+    }
+
+    /** The id of an attached real gamepad, or -1. */
+    static int fullGamepadId() {
+        for (int id : InputDevice.getDeviceIds()) if (fullGamepad(InputDevice.getDevice(id))) return id;
+        return -1;
     }
 }

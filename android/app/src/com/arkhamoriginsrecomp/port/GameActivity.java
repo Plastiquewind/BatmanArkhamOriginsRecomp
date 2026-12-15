@@ -23,7 +23,8 @@ import port.app.SystemInfo;
 
 /** The game's activity: the launcher starts it with the chosen renderer and folders (Launch), it loads the native
  *  library (the lifted game and the Win32 host), hands it the surface and the userdata folder, and reports the
- *  game's state back to the launcher. The gamepad and the touch screen go through GameInput. */
+ *  game's state back to the launcher. The gamepad goes through GameInput, the touch screen through TouchPad (the
+ *  on-screen pad in play, the mouse in the front end and the pause menu). */
 public final class GameActivity extends Activity implements SurfaceHolder.Callback {
     /* The host's entry points (android-win32-d3d9-host, host/android_main.c); PORT_JNI in port_game.h must name
        this package and class. */
@@ -37,6 +38,14 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
                                         int leftX, int leftY, int rightX, int rightY);
     static native boolean nativePointer(float x, float y, boolean relative);
     static native void nativeButton(boolean down);
+    /** The player's situation from the game's objects (android/game/origins_objects.c): PORT_STATE_* bits, -1
+     *  before the game can be read. */
+    static native int nativeTouchPadState();
+    /** The on-screen pad's XINPUT_GAMEPAD (TouchPad): merged into controller 0 while active. */
+    static native boolean nativeTouchPad(boolean active, int buttons, int leftTrigger, int rightTrigger,
+                                         int leftX, int leftY, int rightX, int rightY);
+    /** The mouse wheel (WHEEL_DELTA 120 a notch, positive away from the user): menu swipes (TouchPad). */
+    static native void nativeMouseWheel(int delta);
     static native long nativeFrameTimes(int[] intervalsUs);
     static native String nativeGpuStrings();
 
@@ -46,6 +55,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private FrameLayout root;
     private TextView status;
     private FpsOverlay fpsOverlay;
+    private TouchPad touchPad;
     private boolean surfaceReady, started;
     private int displayWidth, displayHeight;
 
@@ -78,7 +88,34 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             return;
         }
         SystemInfo.gpuStrings = GameActivity::nativeGpuStrings;
+        /* The on-screen pad (port.json: touch_controls, touch_controls_alpha, in the environment once Launch.attach
+           ran) shows only without a controller in "auto"; for tests the intent extra "touchControls" set to "always"
+           shows it with one too and wins over the option (am start ... --es touchControls always). */
+        String touchOption = getIntent().getStringExtra("touchControls");
+        if (touchOption == null) touchOption = android.system.Os.getenv("PORT_OPTION_TOUCH_CONTROLS");
+        int touchAlpha = 100;
+        try {
+            String alphaOption = android.system.Os.getenv("PORT_OPTION_TOUCH_CONTROLS_ALPHA");
+            if (alphaOption != null) touchAlpha = Integer.parseInt(alphaOption.trim());
+        } catch (NumberFormatException ignored) { }
+        touchPad = new TouchPad(this, touchOption != null ? touchOption : "auto", touchAlpha);
+        root.addView(touchPad, 1, new FrameLayout.LayoutParams(-1, -1));
+        input.setPadUse(touchPad::padUsed);
     }
+
+    /* A gamepad connected or removed: the on-screen pad hides or comes back, and the game is told. */
+    private final android.hardware.input.InputManager.InputDeviceListener devices =
+        new android.hardware.input.InputManager.InputDeviceListener() {
+            @Override public void onInputDeviceAdded(int id) {
+                if (touchPad != null) touchPad.deviceAdded(id);
+                if (started) input.announce();
+            }
+            @Override public void onInputDeviceChanged(int id) { }
+            @Override public void onInputDeviceRemoved(int id) {
+                if (touchPad != null) touchPad.deviceRemoved();
+                if (started) input.release();
+            }
+        };
 
     private void startIfReady() {
         if (started || !surfaceReady || displayWidth == 0) return;
@@ -90,6 +127,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         if (error != 0) { refuse("Could not start the game thread: " + error); return; }
         started = true;
         input.announce();
+        if (touchPad != null) touchPad.start();
         if (launch != null) launch.starting();
         String counter = android.system.Os.getenv("PORT_OPTION_FPS_COUNTER");
         if ("1".equals(counter) || "2".equals(counter)) {
@@ -139,8 +177,20 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         if (!started) return;
         if (focused) input.announce(); else input.release();
     }
-    @Override protected void onResume() { super.onResume(); nativePause(false); if (fpsOverlay != null) fpsOverlay.start(); }
-    @Override protected void onPause() { if (fpsOverlay != null) fpsOverlay.stop(); nativePause(true); super.onPause(); }
+    @Override protected void onResume() {
+        super.onResume();
+        ((android.hardware.input.InputManager) getSystemService(INPUT_SERVICE)).registerInputDeviceListener(devices, handler);
+        nativePause(false);
+        if (fpsOverlay != null) fpsOverlay.start();
+        if (touchPad != null && started) touchPad.start();
+    }
+    @Override protected void onPause() {
+        if (touchPad != null) touchPad.stop();
+        ((android.hardware.input.InputManager) getSystemService(INPUT_SERVICE)).unregisterInputDeviceListener(devices);
+        if (fpsOverlay != null) fpsOverlay.stop();
+        nativePause(true);
+        super.onPause();
+    }
     @Override protected void onDestroy() { handler.removeCallbacks(progress); super.onDestroy(); }
 
     /** Gamepad buttons go to the game as XInput (GameInput); keyboard keys as Windows virtual-key codes. */
@@ -157,11 +207,6 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
         if (started && input.motion(event)) return true;
         return super.dispatchGenericMotionEvent(event);
-    }
-
-    @Override public boolean dispatchTouchEvent(MotionEvent event) {
-        if (started && input.touch(event, root.getWidth(), root.getHeight())) return true;
-        return super.dispatchTouchEvent(event);
     }
 
     private static int virtualKey(int keyCode) {
