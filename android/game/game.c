@@ -19,15 +19,9 @@ const char *const port_game_registry_keys[] = { "" };
 const size_t port_game_registry_key_count = 0;
 
 /* "key=" lines of the installation's UTF-16 text files to serve changed, e.g. PC-only prompts. */
-#define MOTD(key) {"SinglePlayer\\BMGame\\Localization\\INT\\GFxUI.int", key, ""}
 const port_text port_game_texts[] = {
-    /* The main menu's ticker ([MOTD]): links to the publisher's websites and social media, a strategy guide
-       advert and WB ID sign-up prompts. Empty, so the menu shows nothing above it. */
-    MOTD("MessageWBIDSignUp"), MOTD("MessageWBIDVerifyEmail"),
-    MOTD("Message1"), MOTD("Message2"), MOTD("Message3"), MOTD("Message4"), MOTD("Message5"), MOTD("Message6"),
-    MOTD("Message7"),
+#include "texts.inc"
 };
-#undef MOTD
 const size_t port_game_text_count = sizeof port_game_texts / sizeof port_game_texts[0];
 
 /* The game thread, once a frame: poll the game's state here if the port needs it. */
