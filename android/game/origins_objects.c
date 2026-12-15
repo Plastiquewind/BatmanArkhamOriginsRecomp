@@ -550,7 +550,7 @@ static int gp_kind(uint32_t cls)
 }
 
 /* The player controller, the Scaleform movies and the world infos, found by one pass over the objects. */
-static void gp_scan(void)
+static void gp_scan_pass(void)
 {
     gp.pc = 0; gp.movie_count = gp.world_count = 0;
     uint32_t count = ob_object_count();
@@ -562,6 +562,20 @@ static void gp_scan(void)
         if (pc && !gp.pc) gp.pc = object;
         else if (movie && gp.movie_count < 48) gp.movies[gp.movie_count++] = object;
         else if (world && gp.world_count < 16) gp.worlds[gp.world_count++] = object;
+    }
+}
+
+/* A map load frees the old map's classes and loads the new map's, and a new class may take the address of one
+ * the cache knows as another kind (the front end's screens come back where the level's actors were): a new player
+ * controller, which each map load brings, starts the cache over. */
+static void gp_scan(void)
+{
+    static uint32_t last_pc;
+    gp_scan_pass();
+    if (gp.pc != last_pc) {
+        memset(gp_kinds, 0, sizeof gp_kinds);
+        gp_scan_pass();
+        last_pc = gp.pc;
     }
 }
 
