@@ -1788,6 +1788,22 @@ static uint32_t guest_str(const char *s) {
     return void_gstrdup(s);
 }
 
+/* The game's language: the launcher's "game_language" (PORT_OPTION_GAME_LANGUAGE, a BmGame/Localization folder)
+ * as the Steam language name the game maps back to that folder (its table: brazilian POR, english INT, french FRA,
+ * german DEU, italian ITA, japanese JPN, koreana KOR, polish POL, russian RUS, spanish ESM). Absent or unknown:
+ * English. */
+static const char *steam_language(void) {
+    static const char *const names[][2] = {
+        {"INT", "english"}, {"FRA", "french"}, {"DEU", "german"}, {"ITA", "italian"}, {"ESM", "spanish"},
+        {"POR", "brazilian"}, {"POL", "polish"}, {"RUS", "russian"}, {"JPN", "japanese"}, {"KOR", "koreana"},
+    };
+    const char *chosen = getenv("PORT_OPTION_GAME_LANGUAGE");
+    if (chosen)
+        for (size_t i = 0; i < sizeof names / sizeof names[0]; i++)
+            if (!strcmp(chosen, names[i][0])) return names[i][1];
+    return "english";
+}
+
 int steam_answer(const char *iface, const char *m, uint32_t args, uint32_t ret_ptr, uint32_t *eax, uint32_t *edx) {
     if (!strcmp(iface, "SteamRemoteStorage") && steam_storage_answer(m, args, eax, edx)) return 1;
     (void)args;
@@ -1826,7 +1842,7 @@ int steam_answer(const char *iface, const char *m, uint32_t args, uint32_t ret_p
             *eax = 1; return 1;
         }
         if (!strcmp(m, "GetCurrentGameLanguage") || !strcmp(m, "GetAvailableGameLanguages")) {
-            *eax = guest_str("english"); return 1;
+            *eax = guest_str(steam_language()); return 1;
         }
     }
     if (!strcmp(iface, "SteamUtils")) {

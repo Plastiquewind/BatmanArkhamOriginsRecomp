@@ -1,6 +1,9 @@
 /* game.c of this port: the definitions port_game.h declares. */
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
 #include "port_game.h"
 #include "origins_objects.h"
 
@@ -41,8 +44,15 @@ void port_game_frame(void)
 /* PORT_STATE_* bits from the game's objects; the touch pad hides in the front end and the pause menu. */
 int port_game_state(void) { return ob_gameplay_state(); }
 
-/* 1 to make CreateFile of an existing file report it missing (leaf name), e.g. unskippable startup movies. */
-int port_game_hidden_file(const char *leaf) { (void)leaf; return 0; }
+/* 1 to make CreateFile of an existing file report it missing (leaf name). The startup movies (Startup.swf, which
+ * plays the logo movies bac_logo*.usm) are skipped with the launcher's "skip intro"
+ * (PORT_SKIP_INTRO, skipping when absent); a missing movie is one the game passes over. */
+int port_game_hidden_file(const char *leaf)
+{
+    if (strcasecmp(leaf, "Startup.swf")) return 0;
+    const char *value = getenv("PORT_SKIP_INTRO");
+    return !value || !*value || (strcmp(value, "0") && strcmp(value, "false"));
+}
 
 /* The GLES renderer's shader pairs to prelink while a map loads (FNV-1a 64 of the vertex and pixel bytecode,
  * (D3DCOLOR input mask << 8) | alpha-test variant); none until collected from devices (shader_pairs.py). */
