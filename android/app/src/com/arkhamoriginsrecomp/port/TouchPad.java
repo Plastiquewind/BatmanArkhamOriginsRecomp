@@ -18,15 +18,15 @@ import android.view.View;
  *  clicks there instead. A button between LS and RS (a double chevron) hides the pad by hand; hidden, touches in
  *  play go nowhere.
  *  The launcher's touch_controls option picks the mode: "auto" (the above), "visible" (shown with a controller
- *  too, and in the menus, where its buttons press and any other finger works the mouse; tests pass "always"
+ *  too, and in the menus, where its buttons press, the move stick works from its home circle and any other
+ *  finger works the mouse; tests pass "always"
  *  through GameActivity's "touchControls" intent extra) or "hidden" (never shown; the menus still take
  *  touches). touch_controls_alpha sets its opacity.
  *
  *  Left side: a floating move stick where the thumb lands. Right side: a floating right stick where the finger
  *  lands (the camera); the face buttons, triggers, bumpers, d-pad, Start/Back and the stick clicks are buttons. A
  *  finger may slide between the face buttons (combat: strike, counter); one in a corner between two face buttons
- *  presses both where it lands, one in a d-pad corner its two directions. A double tap on RT (crouch, unless LT aims) keeps it held until the next
- *  tap. */
+ *  presses both where it lands, one in a d-pad corner its two directions. A double tap on RT (crouch, unless LT aims) keeps it held until the next tap. */
 final class TouchPad extends View {
     static final int MODE_AUTO = 0, MODE_ALWAYS = 1, MODE_HIDDEN = 2;
 
@@ -283,11 +283,13 @@ final class TouchPad extends View {
         if (userHidden) return menu && menuTouch(event);
         int action = event.getActionMasked(), index = event.getActionIndex();
         if (menu) {
-            /* The pad over a menu ("visible"): a finger that lands on a button presses it, any other finger is
-               the mouse; the sticks wait for play. */
+            /* The pad over a menu ("visible"): a finger that lands on a button presses it and one on the move
+               stick's home circle holds that stick (menus scroll and pick with it); any other finger is the
+               mouse. The camera stick, which has no home, waits for play. */
             float x = event.getX(index), y = event.getY(index);
             boolean mouse = action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN
                 ? buttonAt(x, y, false) == null && chordAt(x, y) == 0
+                    && Math.hypot(x - stickHomeX, y - stickHomeY) > stickRadius + 6 * unit
                 : action != MotionEvent.ACTION_MOVE && action != MotionEvent.ACTION_CANCEL && touch(event.getPointerId(index)) == null;
             if (action == MotionEvent.ACTION_MOVE || action == MotionEvent.ACTION_CANCEL) menuTouch(event);
             if (mouse) { menuTouch(event); return true; }
@@ -475,7 +477,7 @@ final class TouchPad extends View {
         if (userHidden) return;
         int held = rtLatched ? RT : 0;
         for (Touch t : touches) if (t.id >= 0) held |= t.mask;
-        if (!menu) drawSticks(canvas);   // a menu's fingers are the mouse
+        drawSticks(canvas);
         for (Button b : buttons) drawButton(canvas, b, (held & b.mask) != 0);
         if (rtLatched) {   // a dot under RT: crouch stays on
             Button rt = button(RT);
