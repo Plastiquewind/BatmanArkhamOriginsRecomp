@@ -3,6 +3,9 @@
  * "not available" (status 1, not OK in the status enums) and writes nothing. Calling convention assumed cdecl
  * (the caller pops) for every entry point; no output is written. Effects that depend on these stay off. */
 #include "host.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define NV_NOT_AVAILABLE 1u
 #define RET_NV(v) do { g_eax = (uint32_t)(v); g_esp += 4u; return; } while (0)
@@ -37,13 +40,15 @@ static void nv_stub_26(void) { RET_NV(NV_NOT_AVAILABLE); }
 static void nv_stub_27(void) { RET_NV(NV_NOT_AVAILABLE); }
 static void nv_stub_28(void) { RET_NV(NV_NOT_AVAILABLE); }
 static void nv_stub_29(void) { RET_NV(NV_NOT_AVAILABLE); }
-/* GFSDK_GSA options. The game ignores GetOptionValue's status and reads the value it writes (a bool byte, an int,
- * or a pointer to one of its own option strings), so "not available" alone leaves it reading stack garbage.
- * RegisterOption(desc) gets {name (wide), default value, type, ...}; its defaults are kept here and GetOptionValue
- * (&value, name) writes the registered default back (0 for an unknown name). Both still report "not available". */
+/* GFSDK_GSA options: the store behind the game's graphics menu. A value is 4 bytes, passed by value to
+ * SetOptionValue(value, name) and written by GetOptionValue(&value, name): an int (type 0), a float (1), a pointer
+ * to a wide string (2, an enum: the game compares the text, 00F65860) or a bool byte (3). RegisterOption(desc) gets
+ * {name (wide), default value, type, ...}. The values are kept here, SaveConfigFile writes them to
+ * userdata/gsa_options.txt (name, type, value; enums as their text) and LoadConfigFile reads them back, the text of
+ * an enum into a guest copy. An unknown name reads 0. */
 #define GSA_OPTIONS 64
 #define GSA_NAME 64
-static struct { uint16_t name[GSA_NAME]; uint32_t value; } gsa_options[GSA_OPTIONS];
+static struct { uint16_t name[GSA_NAME]; uint32_t value, type; } gsa_options[GSA_OPTIONS];
 static int gsa_count;
 
 static int gsa_read_name(uint32_t va, uint16_t *out)
@@ -75,10 +80,88 @@ static void gsa_trace(const char *what)
 /* InitializeSDK succeeds: the game registers its options only after it does, yet reads them either way. */
 static void nv_stub_34(void) { gsa_trace("InitializeSDK"); RET_NV(GSA_OK); }
 static void nv_stub_37(void) { gsa_trace("ReleaseSDK"); RET_NV(GSA_OK); }
-/* No configuration file is kept: loading and saving report "not available", the registered defaults stay. */
-static void nv_stub_31(void) { gsa_trace("SaveConfigFile"); RET_NV(NV_NOT_AVAILABLE); }
-static void nv_stub_32(void) { gsa_trace("LoadConfigFile"); RET_NV(NV_NOT_AVAILABLE); }
-static void nv_stub_35(void) { gsa_trace("SetOptionValue"); RET_NV(NV_NOT_AVAILABLE); }
+static void gsa_ascii(const uint16_t *name, char *out)
+{
+    for (int k = 0; k < GSA_NAME; ++k) out[k] = (char)(name[k] < 128 ? name[k] : '?');
+    out[GSA_NAME - 1] = 0;
+}
+
+static void gsa_path(char *path, size_t size) { snprintf(path, size, "%s/gsa_options.txt", void_data_dir()); }
+
+static void nv_stub_31(void) /* GFSDK_GSA_SaveConfigFile */
+{
+    gsa_trace("SaveConfigFile");
+    char path[1100], tmp[1110];
+    gsa_path(path, sizeof path);
+    snprintf(tmp, sizeof tmp, "%s.tmp", path);
+    FILE *file = fopen(tmp, "w");
+    if (!file) { void_log("[gsa] cannot write %s", tmp); RET_NV(NV_NOT_AVAILABLE); }
+    for (int i = 0; i < gsa_count; ++i) {
+        char name[GSA_NAME];
+        gsa_ascii(gsa_options[i].name, name);
+        uint32_t value = gsa_options[i].value;
+        if (gsa_options[i].type == 2) {
+            uint16_t text[GSA_NAME] = { 0 };
+            char ascii[GSA_NAME];
+            if (!gsa_read_name(value, text)) continue;
+            gsa_ascii(text, ascii);
+            fprintf(file, "%s\t2\t%s\n", name, ascii);
+        } else {
+            if (gsa_options[i].type == 3) value &= 0xFFu;
+            fprintf(file, "%s\t%u\t%08X\n", name, gsa_options[i].type, value);
+        }
+    }
+    int failed = ferror(file) | fclose(file);
+    if (failed || rename(tmp, path)) { void_log("[gsa] cannot write %s", path); RET_NV(NV_NOT_AVAILABLE); }
+    void_log("[gsa] saved %d options", gsa_count);
+    RET_NV(GSA_OK);
+}
+
+static void nv_stub_32(void) /* GFSDK_GSA_LoadConfigFile */
+{
+    gsa_trace("LoadConfigFile");
+    char path[1100], line[256];
+    gsa_path(path, sizeof path);
+    FILE *file = fopen(path, "r");
+    if (!file) RET_NV(NV_NOT_AVAILABLE);   /* the registered defaults stay */
+    int loaded = 0;
+    while (fgets(line, sizeof line, file)) {
+        line[strcspn(line, "\r\n")] = 0;
+        char *type_text = strchr(line, '\t'), *value_text = type_text ? strchr(type_text + 1, '\t') : NULL;
+        if (!value_text) continue;
+        *type_text++ = 0; *value_text++ = 0;
+        uint16_t name[GSA_NAME] = { 0 };
+        for (int k = 0; k < GSA_NAME - 1 && line[k]; ++k) name[k] = (uint8_t)line[k];
+        int i = gsa_find(name);
+        uint32_t type = (uint32_t)strtoul(type_text, NULL, 10);
+        if (i < 0 || type != gsa_options[i].type) continue;   /* only options the game registered, as registered */
+        if (type == 2) {
+            size_t length = strlen(value_text) + 1;
+            uint32_t copy = length <= GSA_NAME ? void_galloc((uint32_t)length * 2u) : 0;
+            if (!copy) continue;
+            for (size_t k = 0; k < length; ++k) MEM16(copy + 2u * (uint32_t)k) = (uint8_t)value_text[k];
+            gsa_options[i].value = copy;
+        } else {
+            gsa_options[i].value = (uint32_t)strtoul(value_text, NULL, 16);
+        }
+        ++loaded;
+    }
+    fclose(file);
+    void_log("[gsa] loaded %d options", loaded);
+    RET_NV(GSA_OK);
+}
+
+static void nv_stub_35(void) /* GFSDK_GSA_SetOptionValue(value, const wchar_t *name) */
+{
+    uint16_t name[GSA_NAME] = { 0 };
+    int i = gsa_read_name(MEM32(g_esp + 8u), name) ? gsa_find(name) : -1;
+    if (i < 0) RET_NV(NV_NOT_AVAILABLE);
+    gsa_options[i].value = MEM32(g_esp + 4u);
+    char ascii[GSA_NAME];
+    gsa_ascii(name, ascii);
+    void_log("[gsa] SetOptionValue(%s) %08X", ascii, gsa_options[i].value);
+    RET_NV(GSA_OK);
+}
 static void nv_stub_36(void) { gsa_trace("CheckForDirtyOptions"); RET_NV(NV_NOT_AVAILABLE); }
 
 static void nv_stub_33(void) /* GFSDK_GSA_RegisterOption(const desc *) */
@@ -88,7 +171,7 @@ static void nv_stub_33(void) /* GFSDK_GSA_RegisterOption(const desc *) */
     if (desc && void_vm_readable(desc, 8) && gsa_read_name(MEM32(desc), name)) {
         int i = gsa_find(name);
         if (i < 0 && gsa_count < GSA_OPTIONS) { i = gsa_count++; memcpy(gsa_options[i].name, name, sizeof name); }
-        if (i >= 0) gsa_options[i].value = MEM32(desc + 4u);
+        if (i >= 0) { gsa_options[i].value = MEM32(desc + 4u); gsa_options[i].type = MEM32(desc + 8u); }
         char ascii[GSA_NAME];
         for (int k = 0; k < GSA_NAME; ++k) ascii[k] = (char)(name[k] < 128 ? name[k] : '?');
         ascii[GSA_NAME - 1] = 0;
