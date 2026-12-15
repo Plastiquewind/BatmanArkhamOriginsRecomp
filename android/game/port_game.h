@@ -19,8 +19,8 @@
 
 /* ------------------------------------------------------- guest layout */
 /* The installation directory as the guest sees it, the executable's folder below it and its name. */
-#define PORT_GAME_ROOT "C:\\Games\\ArkhamOrigins\\SinglePlayer"    /* the Steam install: SinglePlayer and Online folders */
-#define PORT_GAME_BIN "Binaries\\Win32"                    /* BatmanOrigins.exe sits here */
+#define PORT_GAME_ROOT "C:\\Games\\ArkhamOrigins"                 /* the Steam install: SinglePlayer and Online folders */
+#define PORT_GAME_BIN "SinglePlayer\\Binaries\\Win32"       /* BatmanOrigins.exe sits here */
 #define PORT_GAME_EXE "BatmanOrigins.exe"                    /* Steam build, still SteamStub-wrapped */
 #define PORT_GAME_EXE_PATH PORT_GAME_ROOT "\\" PORT_GAME_BIN "\\" PORT_GAME_EXE
 /* The arguments after the executable when nothing else gives a command line. */

@@ -13,6 +13,9 @@
   "optnone_lines": {},
   "optnone_default": 12000,
   "x87_slot_modules": [],
-  "wraps": {},
+  "wraps": {
+    "sub_3609E9B0": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)",
+    "sub_3613F010": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)"
+  },
   "same_unit_wraps": []
 }
