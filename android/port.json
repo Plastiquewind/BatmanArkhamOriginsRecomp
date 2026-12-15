@@ -156,7 +156,7 @@
         "en": "On-screen controls"
       },
       "hint": {
-        "en": "When to show the on-screen gamepad. Auto hides it while a physical controller is in use. It is never shown in the main menu or the pause menu, which take touches either way."
+        "en": "When to show the on-screen gamepad. Auto hides it in the main menu, the pause menu and while a physical controller is in use; Always visible keeps it in those menus too. Menus take touches either way."
       },
       "choices": [
         {
