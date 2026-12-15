@@ -7,6 +7,8 @@ research/
 # This machine and the release key.
 local.json
 keys/
+# The local task backlog (backlog.md): kept on this machine, as in the other ports.
+/backlog/
 # Tool caches.
 __pycache__/
 *.py[cod]
