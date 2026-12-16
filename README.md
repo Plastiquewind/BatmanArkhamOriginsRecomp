@@ -33,7 +33,7 @@ The port is under development. Its priorities are:
 Everything else is secondary: other GPUs and drivers (the system Vulkan driver, OpenGL ES), touch controls, and
 phones without active cooling. These may work, but get less attention and testing.
 
-Menus, a new game, gameplay, saves, sound and the gamepad work. Touch: an on-screen pad with a floating camera
+Tested on a Retroid Pocket 5 (Snapdragon 865, Adreno 650, active cooling). Menus, a new game, gameplay, saves, sound and the gamepad work. Touch: an on-screen pad with a floating camera
 stick shows during play when no controller is connected, and menus take taps. Only the story game runs; the online
 multiplayer game is not supported.
 
