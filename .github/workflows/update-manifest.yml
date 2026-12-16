@@ -47,7 +47,7 @@ jobs:
         run: |
           script=tools/update_manifest.py
           [ -f "$script" ] || script=ext/android-port-launcher/tools/update_manifest.py
-          python3 "$script" --repo "$GITHUB_REPOSITORY" --state-from-releases \
+          python3 "$script" --repo "$GITHUB_REPOSITORY" --state-from-releases --require-signer \
             --build-tools "$ANDROID_HOME/build-tools/36.0.0" --out "$RUNNER_TEMP/update.json" --state "$RUNNER_TEMP/versions.json"
 
       - name: Attach to the latest release
