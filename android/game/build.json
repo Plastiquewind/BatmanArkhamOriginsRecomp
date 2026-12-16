@@ -14,6 +14,10 @@
   "optnone_default": 12000,
   "x87_slot_modules": [],
   "wraps": {
+    "sub_004172C0": "render_ring_native.c: render ring AllocationContext constructor, acquire after",
+    "sub_00416990": "render_ring_native.c: render ring AllocationContext::Commit, release before",
+    "sub_004169E0": "render_ring_native.c: render ring BeginRead, acquire after",
+    "sub_00417330": "render_ring_native.c: render ring FinishRead, release before",
     "sub_3609E9B0": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)",
     "sub_3613F010": "apex_avx.c: APEX clothing AVX check answers 'no AVX' (xgetbv is not lifted)"
   },
