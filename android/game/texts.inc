@@ -1,12 +1,17 @@
 /* Generated from the Arkham City port's "Tap to Start" translations and this game's GFxUI [MOTD] keys; one
  * line per localization file and key: {path below PORT_GAME_ROOT, key, UTF-8 text}.
  * PressStart: the title screen's "Click to Start" becomes "Tap to Start" (the screen is touched, not clicked).
+ * [UI] Exit (the pause menu's quit) and ExitToDesktopMsg (the main menu's): the confirmations ask about quitting the
+ * game, not about going back to the desktop, as in the Arkham City port; each keeps the game's own second sentence.
+ * Polish and Russian already ask about quitting the game and stay as they are.
  * [KeysShort] Escape, Enter, RightControl, Backspace: the short names of the keys the menus' prompt bars show in
  * mouse mode are empty, so a touch player sees only the labels (Back, Select, Delete), which take taps. A pad
  * switches the menus to pad mode, where the game shows its own button icons.
  * [MOTD]: the main menu's ticker of website and social media links, a strategy guide advert and WB ID sign-up
  * prompts is empty, so nothing shows above the menu. */
     {"SinglePlayer\\BMGame\\Localization\\DEU\\PC.DEU", "PressStart", "Zum Starten tippen"},
+    {"SinglePlayer\\BMGame\\Localization\\DEU\\PC.DEU", "[UI]Exit", "Bist du sicher, dass du das Spiel beenden m\xC3\xB6" "chtest? Jeglicher nicht gespeicherte Fortschritt geht verloren."},
+    {"SinglePlayer\\BMGame\\Localization\\DEU\\PC.DEU", "[UI]ExitToDesktopMsg", "Bist du sicher, dass du das Spiel beenden m\xC3\xB6" "chtest?"},
     {"SinglePlayer\\BMGame\\Localization\\DEU\\PC.DEU", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\DEU\\PC.DEU", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\DEU\\PC.DEU", "[KeysShort]RightControl", ""},
@@ -21,6 +26,8 @@
     {"SinglePlayer\\BMGame\\Localization\\DEU\\GFxUI.DEU", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\DEU\\GFxUI.DEU", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESM\\PC.ESM", "PressStart", "Toca para Iniciar"},
+    {"SinglePlayer\\BMGame\\Localization\\ESM\\PC.ESM", "[UI]Exit", "\xC2\xBFSeguro quieres salir del juego? Se van a perder los progresos que no hayas guardado."},
+    {"SinglePlayer\\BMGame\\Localization\\ESM\\PC.ESM", "[UI]ExitToDesktopMsg", "\xC2\xBFSeguro quieres salir del juego?"},
     {"SinglePlayer\\BMGame\\Localization\\ESM\\PC.ESM", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESM\\PC.ESM", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESM\\PC.ESM", "[KeysShort]RightControl", ""},
@@ -35,6 +42,8 @@
     {"SinglePlayer\\BMGame\\Localization\\ESM\\GFxUI.ESM", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESM\\GFxUI.ESM", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESN\\PC.ESN", "PressStart", "Toca para empezar"},
+    {"SinglePlayer\\BMGame\\Localization\\ESN\\PC.ESN", "[UI]Exit", "\xC2\xBFSeguro que quieres salir del juego? Se perder\xC3\xA1n los progresos que no hayas guardado."},
+    {"SinglePlayer\\BMGame\\Localization\\ESN\\PC.ESN", "[UI]ExitToDesktopMsg", "\xC2\xBFSeguro que quieres salir del juego?"},
     {"SinglePlayer\\BMGame\\Localization\\ESN\\PC.ESN", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESN\\PC.ESN", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESN\\PC.ESN", "[KeysShort]RightControl", ""},
@@ -49,6 +58,8 @@
     {"SinglePlayer\\BMGame\\Localization\\ESN\\GFxUI.ESN", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\ESN\\GFxUI.ESN", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\FRA\\PC.FRA", "PressStart", "Touchez pour commencer"},
+    {"SinglePlayer\\BMGame\\Localization\\FRA\\PC.FRA", "[UI]Exit", "Voulez-vous vraiment quitter le jeu ? Toute progression non sauvegard\xC3\xA9" "e sera perdue."},
+    {"SinglePlayer\\BMGame\\Localization\\FRA\\PC.FRA", "[UI]ExitToDesktopMsg", "Voulez-vous vraiment quitter le jeu ?"},
     {"SinglePlayer\\BMGame\\Localization\\FRA\\PC.FRA", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\FRA\\PC.FRA", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\FRA\\PC.FRA", "[KeysShort]RightControl", ""},
@@ -63,6 +74,8 @@
     {"SinglePlayer\\BMGame\\Localization\\FRA\\GFxUI.FRA", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\FRA\\GFxUI.FRA", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\INT\\PC.int", "PressStart", "Tap to Start"},
+    {"SinglePlayer\\BMGame\\Localization\\INT\\PC.int", "[UI]Exit", "Are you sure you wish to quit the game? Any unsaved progress will be lost."},
+    {"SinglePlayer\\BMGame\\Localization\\INT\\PC.int", "[UI]ExitToDesktopMsg", "Are you sure you wish to quit the game?"},
     {"SinglePlayer\\BMGame\\Localization\\INT\\PC.int", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\INT\\PC.int", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\INT\\PC.int", "[KeysShort]RightControl", ""},
@@ -77,6 +90,8 @@
     {"SinglePlayer\\BMGame\\Localization\\INT\\GFxUI.int", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\INT\\GFxUI.int", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\ITA\\PC.ITA", "PressStart", "Tocca per iniziare"},
+    {"SinglePlayer\\BMGame\\Localization\\ITA\\PC.ITA", "[UI]Exit", "Vuoi davvero uscire dal gioco? Tutti i progressi non salvati andranno persi."},
+    {"SinglePlayer\\BMGame\\Localization\\ITA\\PC.ITA", "[UI]ExitToDesktopMsg", "Vuoi davvero uscire dal gioco?"},
     {"SinglePlayer\\BMGame\\Localization\\ITA\\PC.ITA", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\ITA\\PC.ITA", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\ITA\\PC.ITA", "[KeysShort]RightControl", ""},
@@ -91,6 +106,8 @@
     {"SinglePlayer\\BMGame\\Localization\\ITA\\GFxUI.ITA", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\ITA\\GFxUI.ITA", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\JPN\\PC.JPN", "PressStart", "\xE3\x82\xBF\xE3\x83\x83\xE3\x83\x97\xE3\x81\x97\xE3\x81\xA6\xE3\x82\xB9\xE3\x82\xBF\xE3\x83\xBC\xE3\x83\x88"},
+    {"SinglePlayer\\BMGame\\Localization\\JPN\\PC.JPN", "[UI]Exit", "\xE6\x9C\xAC\xE5\xBD\x93\xE3\x81\xAB\xE3\x82\xB2\xE3\x83\xBC\xE3\x83\xA0\xE3\x82\x92\xE7\xB5\x82\xE4\xBA\x86\xE3\x81\x97\xE3\x81\xBE\xE3\x81\x99\xE3\x81\x8B\xEF\xBC\x9F\\n\xE3\x82\xBB\xE3\x83\xBC\xE3\x83\x96\xE3\x81\x95\xE3\x82\x8C\xE3\x81\xA6\xE3\x81\x84\xE3\x81\xAA\xE3\x81\x84\xE5\x86\x85\xE5\xAE\xB9\xE3\x81\xAF\xE5\xA4\xB1\xE3\x82\x8F\xE3\x82\x8C\xE3\x81\xBE\xE3\x81\x99\xE3\x80\x82"},
+    {"SinglePlayer\\BMGame\\Localization\\JPN\\PC.JPN", "[UI]ExitToDesktopMsg", "\xE6\x9C\xAC\xE5\xBD\x93\xE3\x81\xAB\xE3\x82\xB2\xE3\x83\xBC\xE3\x83\xA0\xE3\x82\x92\xE7\xB5\x82\xE4\xBA\x86\xE3\x81\x97\xE3\x81\xBE\xE3\x81\x99\xE3\x81\x8B\xEF\xBC\x9F"},
     {"SinglePlayer\\BMGame\\Localization\\JPN\\PC.JPN", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\JPN\\PC.JPN", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\JPN\\PC.JPN", "[KeysShort]RightControl", ""},
@@ -105,6 +122,8 @@
     {"SinglePlayer\\BMGame\\Localization\\JPN\\GFxUI.JPN", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\JPN\\GFxUI.JPN", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\KOR\\PC.KOR", "PressStart", "\xEC\x8B\x9C\xEC\x9E\x91\xED\x95\x98\xEB\xA0\xA4\xEB\xA9\xB4 \xED\x83\xAD\xED\x95\x98\xEC\x8B\xAD\xEC\x8B\x9C\xEC\x98\xA4"},
+    {"SinglePlayer\\BMGame\\Localization\\KOR\\PC.KOR", "[UI]Exit", "\xEA\xB2\x8C\xEC\x9E\x84\xEC\x9D\x84 \xEC\xA2\x85\xEB\xA3\x8C\xED\x95\x98\xEC\x8B\x9C\xEA\xB2\xA0\xEC\x8A\xB5\xEB\x8B\x88\xEA\xB9\x8C? \xEC\xA0\x80\xEC\x9E\xA5\xEB\x90\x98\xEC\xA7\x80 \xEC\x95\x8A\xEC\x9D\x80 \xEB\x82\xB4\xEC\x9A\xA9\xEC\x9D\x80 \xEC\x82\xAC\xEB\x9D\xBC\xEC\xA7\x91\xEB\x8B\x88\xEB\x8B\xA4."},
+    {"SinglePlayer\\BMGame\\Localization\\KOR\\PC.KOR", "[UI]ExitToDesktopMsg", "\xEA\xB2\x8C\xEC\x9E\x84\xEC\x9D\x84 \xEC\xA2\x85\xEB\xA3\x8C\xED\x95\x98\xEC\x8B\x9C\xEA\xB2\xA0\xEC\x8A\xB5\xEB\x8B\x88\xEA\xB9\x8C?"},
     {"SinglePlayer\\BMGame\\Localization\\KOR\\PC.KOR", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\KOR\\PC.KOR", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\KOR\\PC.KOR", "[KeysShort]RightControl", ""},
@@ -133,6 +152,8 @@
     {"SinglePlayer\\BMGame\\Localization\\POL\\GFxUI.POL", "Message6", ""},
     {"SinglePlayer\\BMGame\\Localization\\POL\\GFxUI.POL", "Message7", ""},
     {"SinglePlayer\\BMGame\\Localization\\POR\\PC.POR", "PressStart", "Toque para Iniciar"},
+    {"SinglePlayer\\BMGame\\Localization\\POR\\PC.POR", "[UI]Exit", "Tem certeza de que quer sair do jogo? Qualquer progresso n\xC3\xA3o salvo ser\xC3\xA1 perdido."},
+    {"SinglePlayer\\BMGame\\Localization\\POR\\PC.POR", "[UI]ExitToDesktopMsg", "Tem certeza de que quer sair do jogo?"},
     {"SinglePlayer\\BMGame\\Localization\\POR\\PC.POR", "[KeysShort]Escape", ""},
     {"SinglePlayer\\BMGame\\Localization\\POR\\PC.POR", "[KeysShort]Enter", ""},
     {"SinglePlayer\\BMGame\\Localization\\POR\\PC.POR", "[KeysShort]RightControl", ""},
