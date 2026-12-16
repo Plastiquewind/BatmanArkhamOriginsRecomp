@@ -58,6 +58,8 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private Launch launch;
     private FrameLayout root;
     private TextView status;
+    /* The loading splash over everything from Play until the first frame; null without one. */
+    private android.widget.ImageView splash;
     private FpsOverlay fpsOverlay;
     private TouchPad touchPad;
     private boolean surfaceReady, started;
@@ -104,6 +106,17 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         status.setTextColor(0xFFFFFFFF);
         status.setGravity(Gravity.CENTER);
         root.addView(status, new FrameLayout.LayoutParams(-1, -1));
+        /* The game's title while it loads (game_splash, composed at build time from the installed game by
+           tools/launcher_art.py); a build without the drawable shows only the label. */
+        int splashImage = getResources().getIdentifier("game_splash", "drawable", getPackageName());
+        if (splashImage != 0) {
+            splash = new android.widget.ImageView(this);
+            splash.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            splash.setImageResource(splashImage);
+            splash.setBackgroundColor(0xFF000000);
+            root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+            status.setVisibility(View.GONE);   /* the label stays for messages: errors, the game's exit code */
+        }
         setContentView(root);
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
             | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -224,6 +237,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             int result = nativeStatus();
             if (result == Integer.MAX_VALUE) {
                 status.setVisibility(View.GONE);
+                hideSplash(250);
                 if (launch != null) launch.firstFrame(root);
             } else if (result != Integer.MIN_VALUE) {
                 if (result != 0 && getIntent().getBooleanExtra("crash.watched", false)) {
@@ -237,6 +251,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
                 status.setText(String.format(java.util.Locale.ROOT, say("The game stopped: code %d. Log: userdata/%s",
                     "Игра остановилась: код %d. Журнал: userdata/%s", "Das Spiel wurde beendet: Code %d. Protokoll: userdata/%s",
                     "Gra zatrzymała się: kod %d. Dziennik: userdata/%s"), result, PortConfig.LOG_FILE));
+                hideSplash(0);
                 status.setVisibility(View.VISIBLE);
                 return;
             }
@@ -258,6 +273,17 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private void refuse(String message) {
         if (launch != null) launch.failed(message);
         status.setText(message);
+        hideSplash(0);
+        status.setVisibility(View.VISIBLE);
+    }
+
+    /** Takes the loading splash away: faded out over fadeMs, or at once. */
+    private void hideSplash(int fadeMs) {
+        if (splash == null) return;
+        android.widget.ImageView shown = splash;
+        splash = null;
+        if (fadeMs <= 0) { root.removeView(shown); return; }
+        shown.animate().alpha(0f).setDuration(fadeMs).withEndAction(() -> root.removeView(shown)).start();
     }
 
     @Override public void surfaceCreated(SurfaceHolder holder) { nativeSurface(holder.getSurface()); surfaceReady = true; startIfReady(); }

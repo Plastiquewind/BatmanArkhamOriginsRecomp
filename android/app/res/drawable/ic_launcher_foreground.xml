@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A placeholder play mark inside the 66 dp safe circle. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-  <path android:fillColor="#E4EEF8" android:pathData="M44,36 L74,54 L44,72 Z" />
-</vector>
+<!-- The app icon's picture over the whole 108 dp adaptive canvas: tools/launcher_art.py (icon) composes
+     drawable-nodpi/ic_game.png from the installed game at build time, the game's bat emblem inside the 66 dp safe
+     circle on a dark gradient that fills every mask shape. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_game" android:gravity="fill" />

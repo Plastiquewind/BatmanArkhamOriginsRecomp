@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "app": {
-    "label": "Batman: Arkham Origins",
+    "label": "Arkham Origins",
     "title": "Batman: Arkham Origins",
     "logTag": "Origins",
     "storage": "ArkhamOrigins",
@@ -41,17 +41,26 @@
   },
   "theme": {
     "background": [
-      "#151B24",
-      "#0A0E13",
-      "#040507"
+      "#142029",
+      "#0A1117",
+      "#040608"
     ],
-    "accent": "#A9C1DD",
-    "accentDark": "#4E6A8A",
-    "primaryFill": "#1A2533",
-    "playGlow": "#8FB2D9",
-    "playParticles": "#E4EEF8",
-    "text": "#EDF1F5",
-    "playEffect": "pulse"
+    "card": "#E00B1218",
+    "cardStroke": "#4D9CCFE0",
+    "cell": "#172530",
+    "accent": "#9CCFE0",
+    "accentDark": "#4A8396",
+    "primaryFill": "#143039",
+    "playGlow": "#6CC2DC",
+    "playParticles": "#E6F6FB",
+    "text": "#EEF3F6",
+    "muted": "#93A4AE",
+    "error": "#FF8C7A",
+    "good": "#9FD59A",
+    "titleFont": "sans-serif-medium",
+    "backgroundImage": "launcher_backdrop",
+    "backgroundShade": "#6605080C",
+    "playEffect": "none"
   },
   "distributions": [
     {
