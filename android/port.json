@@ -86,9 +86,12 @@
           },
           "folder": "{storage}/game",
           "fixed": false,
-          "marker": "SinglePlayer/Binaries/Win32/BatmanOrigins.exe",
+          "marker": "SinglePlayer/BmGame/CookedPCConsole/",
           "required": [
-            "SinglePlayer/Binaries/Win32/BatmanOrigins.exe"
+            "SinglePlayer/BmGame/CookedPCConsole/",
+            "SinglePlayer/BmGame/Localization/",
+            "SinglePlayer/BmGame/Config/",
+            "SinglePlayer/Engine/Config/"
           ],
           "mount": true
         }
@@ -409,6 +412,36 @@
       }
     }
   ],
+  "cleanup": {
+    "categories": [
+      {
+        "id": "online",
+        "part": "game",
+        "title": {
+          "en": "The online multiplayer game (Online): the port runs only the story",
+          "ru": "Сетевая игра (Online): порт запускает только сюжетную игру",
+          "de": "Das Online-Mehrspielerspiel (Online): der Port startet nur das Story-Spiel",
+          "pl": "Gra sieciowa (Online): port uruchamia tylko grę fabularną"
+        },
+        "globs": [
+          "Online/"
+        ]
+      },
+      {
+        "id": "programs",
+        "part": "game",
+        "title": {
+          "en": "The game's Windows programs and DLLs (SinglePlayer/Binaries/Win32): built into the port",
+          "ru": "Программы и DLL игры для Windows (SinglePlayer/Binaries/Win32): они встроены в порт",
+          "de": "Die Windows-Programme und DLLs des Spiels (SinglePlayer/Binaries/Win32): im Port enthalten",
+          "pl": "Programy i biblioteki DLL gry dla Windows (SinglePlayer/Binaries/Win32): są wbudowane w port"
+        },
+        "globs": [
+          "SinglePlayer/Binaries/Win32/*"
+        ]
+      }
+    ]
+  },
   "hints": {
     "gameFiles": {
       "en": "The installed Steam game's folder, the one that holds SinglePlayer. Only the story game runs; online play is not supported.",
