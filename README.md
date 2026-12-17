@@ -1,5 +1,7 @@
 # Batman: Arkham Origins for Android
 
+[![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/4135-batman-arkham-origins/)
+
 Native Android ARM64 port of **Batman: Arkham Origins** (PC, Steam), built by statically recompiling the original
 32-bit x86 executable and the DLLs it loads to C, compiling that C for AArch64 with the Android NDK, and supplying
 an Android Win32 / Direct3D 9 compatibility host. Direct3D 9 runs on Vulkan through DXVK, on the device's driver or
@@ -75,7 +77,6 @@ repositories, the game layer and the launcher before the first lift.
 
 1. **Supply and analyse the game's code once.** The lift reads the game's binaries from `game_pc/` and their
    function analysis from `analysis/`, both derived from your copy of the game and gitignored:
-
    - `game_pc/BatmanOrigins.exe`: your copy, unpacked with Steamless;
    - `game_pc/msvcr100.dll`, `game_pc/msvcp100.dll`;
    - the PhysX and APEX DLLs of `SinglePlayer/Binaries/Win32`, each next to its copy rebased to the private base
@@ -131,21 +132,21 @@ and attaches it to the latest release.
 
 ## Repository layout
 
-| Path | Contents |
-| --- | --- |
-| `android/game` | What the host needs to know about Arkham Origins: `port_game.h` (paths, executable, log names, Java package, Steam app id), hooks and tables (`game.c`), the generated Steam interfaces (`steam.c`), stubs, the wraps of game functions (`build.json`) |
-| `android/steam` | The Steam emulation sources: the fake Steam and its answers |
-| `android/app` | The game activity, input and touch controls in Java; manifest and icons |
-| `android/port.json` | The launcher's description of the port: pages, options, renderers, game files |
-| `config` | The pinned original inputs and the recompiler's module list |
-| `tools` | This game's tools: catalog and lift drivers, Steam generators, launcher art, the APK build hook, the toolchain check |
-| `ext/android-win32-d3d9-host` | The Win32 / Direct3D 9 host, its runtime headers, tests and tools (shared, git submodule) |
-| `ext/x86-recomp-lifter` | The x86-to-C lift on pcrecomp and its whole-program passes (shared, git submodule) |
-| `ext/android-port-native-libs` | DXVK with the Android WSI, Mesa Turnip, vkd3d-shader and OpenAL Soft, built from pinned sources (shared, git submodule) |
-| `ext/android-port-launcher` | The launcher, from phys-winner's launcher base (shared, git submodule) |
-| `ext/android-port-app` | Shared Java of the game activity: crash journal, game files in a folder or ZIP, FPS overlay (shared, git submodule) |
-| `ext/android-port-build` | The native and APK builders, PE tables, profiling and device tools (shared, git submodule) |
-| `CLAUDE.md`, `.claude/settings.json` | Notes for AI agents, and the settings that enable the [android-port-devkit](https://github.com/Plastiquewind/android-port-devkit) plugin |
+| Path                                 | Contents                                                                                                                                                                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `android/game`                       | What the host needs to know about Arkham Origins: `port_game.h` (paths, executable, log names, Java package, Steam app id), hooks and tables (`game.c`), the generated Steam interfaces (`steam.c`), stubs, the wraps of game functions (`build.json`) |
+| `android/steam`                      | The Steam emulation sources: the fake Steam and its answers                                                                                                                                                                                            |
+| `android/app`                        | The game activity, input and touch controls in Java; manifest and icons                                                                                                                                                                                |
+| `android/port.json`                  | The launcher's description of the port: pages, options, renderers, game files                                                                                                                                                                          |
+| `config`                             | The pinned original inputs and the recompiler's module list                                                                                                                                                                                            |
+| `tools`                              | This game's tools: catalog and lift drivers, Steam generators, launcher art, the APK build hook, the toolchain check                                                                                                                                   |
+| `ext/android-win32-d3d9-host`        | The Win32 / Direct3D 9 host, its runtime headers, tests and tools (shared, git submodule)                                                                                                                                                              |
+| `ext/x86-recomp-lifter`              | The x86-to-C lift on pcrecomp and its whole-program passes (shared, git submodule)                                                                                                                                                                     |
+| `ext/android-port-native-libs`       | DXVK with the Android WSI, Mesa Turnip, vkd3d-shader and OpenAL Soft, built from pinned sources (shared, git submodule)                                                                                                                                |
+| `ext/android-port-launcher`          | The launcher, from phys-winner's launcher base (shared, git submodule)                                                                                                                                                                                 |
+| `ext/android-port-app`               | Shared Java of the game activity: crash journal, game files in a folder or ZIP, FPS overlay (shared, git submodule)                                                                                                                                    |
+| `ext/android-port-build`             | The native and APK builders, PE tables, profiling and device tools (shared, git submodule)                                                                                                                                                             |
+| `CLAUDE.md`, `.claude/settings.json` | Notes for AI agents, and the settings that enable the [android-port-devkit](https://github.com/Plastiquewind/android-port-devkit) plugin                                                                                                               |
 
 ## License and credits
 
@@ -155,6 +156,7 @@ The port is licensed under the GNU General Public License, version 3 or (at your
 touch controls and launcher options come from that port. Those repositories contain code from
 [phys-winner](https://github.com/phys-winner)'s ports (GPL-3.0), by way of their
 [Unreal Tournament 3 port](https://github.com/phys-winner/pc_decomp_ut3), on which the Arkham City port was built:
+
 - the Win32 / Direct3D 9 host and its ARM64 runtime (`ext/android-win32-d3d9-host`), from their Heroes of Might and
   Magic V port, itself based on their The Void port;
 - the x86 lifting tools (`ext/x86-recomp-lifter`), from their The Void and Heroes V ports;
