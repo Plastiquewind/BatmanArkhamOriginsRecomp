@@ -34,6 +34,8 @@
 #define PORT_HOST_STACK_SIZE (64u << 20)
 /* 1: Turnip renders in sysmem unless the player's turnip-flags.txt says "gmem". */
 #define PORT_TURNIP_SYSMEM 0
+/* 1: OpenGL ES draws as DXVK does: sRGB textures converted before filtering, mip bias, half-pixel offset. */
+#define PORT_GLES_MATCH_DXVK 1
 
 /* ------------------------------------------------------------- tables */
 /* System DLLs the host answers itself besides its own list (pe.c): no file is looked for. */
