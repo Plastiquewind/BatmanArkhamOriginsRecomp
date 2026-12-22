@@ -525,8 +525,9 @@ static int gp_resolve(void)
     uint32_t p_minigame = ob_property(pc, "MinigameMovie");   /* optional: the sequencer's movie while it runs */
     gp.minigame = p_minigame ? ob_property_offset(p_minigame) : 0;
     void_log("[objects] gameplay: Pawn+%X bCinematicMode+%X/%X bInBink+%X/%X HUDPrompt+%X FromKismet+%X "
-             "bMovieIsOpen+%X/%X bAllowFocus+%X/%X Pauser+%X", gp.pawn, gp.cinematic, gp.cinematic_mask, gp.bink,
-             gp.bink_mask, gp.hud_prompt, gp.from_kismet, gp.open, gp.open_mask, gp.focus, gp.focus_mask, gp.pauser);
+             "bMovieIsOpen+%X/%X bAllowFocus+%X/%X Pauser+%X MinigameMovie+%X", gp.pawn, gp.cinematic, gp.cinematic_mask, gp.bink,
+             gp.bink_mask, gp.hud_prompt, gp.from_kismet, gp.open, gp.open_mask, gp.focus, gp.focus_mask, gp.pauser,
+             gp.minigame);
     return 1;
 }
 
