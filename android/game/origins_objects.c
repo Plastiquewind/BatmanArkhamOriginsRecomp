@@ -468,7 +468,7 @@ void ob_probe_tick(void)
  * Kismet help prompt asking for input (tutorials run inside cinematic mode and wait for buttons). */
 static struct {
     int resolved;
-    uint32_t pc_class, gfx_class, world_class, front_class, kismet_class, back_class, ui_class;
+    uint32_t pc_class, gfx_class, world_class, front_class, kismet_class, back_class, controller_class, ui_class;
     uint32_t pawn, cinematic, cinematic_mask, bink, bink_mask, hud_prompt, from_kismet, minigame;
     uint32_t open, open_mask, focus, focus_mask, pauser;
     uint32_t pc, movies[48], worlds[16];
@@ -512,8 +512,10 @@ static int gp_resolve(void)
     gp.pc_class = pc; gp.gfx_class = gfx; gp.world_class = world;
     gp.front_class = ob_find("RGFxMovieFrontMost", "Class");   /* the prompt bar, the saving icon, fades */
     gp.kismet_class = ob_find("RGFxMovieKismetBase", "Class");   /* screens a level opens (a new gadget) */
+    /* Map, WayneTech, database, most wanted... (Back in play): MGFxMovieController* in this game. */
     gp.back_class = ob_find("RGFxMovieBackScreen", "Class");
-    gp.ui_class = ob_find("RGFxMovieUI", "Class");   /* the front end's and the pause menu's screens */   /* map, Enigma, WayneTech... (Back in play) */
+    gp.controller_class = ob_find("MGFxMovieController", "Class");
+    gp.ui_class = ob_find("RGFxMovieUI", "Class");   /* the front end's and the pause menu's screens */
     gp.pawn = ob_property_offset(p_pawn);
     gp.cinematic = ob_property_offset(p_cine); gp.cinematic_mask = ob_bool_mask(p_cine);
     /* Optional: Arkham Origins' controller has no bInBink (a Bink movie is then not told apart). */
@@ -586,6 +588,20 @@ static int flag(uint32_t object, uint32_t offset, uint32_t mask)
     return rd32(object + offset, &value) && (value & mask);
 }
 
+static int is_back_screen(uint32_t movie)
+{
+    uint32_t cls = at(movie + ob.cls);
+    return (gp.back_class && class_chain_has(cls, gp.back_class)) ||
+        (gp.controller_class && class_chain_has(cls, gp.controller_class));
+}
+
+static int world_paused(void)
+{
+    for (int i = 0; i < gp.world_count; ++i)
+        if (instance_of(gp.worlds[i], gp.world_class) && at(gp.worlds[i] + gp.pauser)) return 1;
+    return 0;
+}
+
 int ob_gameplay_state(void) { return __atomic_load_n(&gameplay_state, __ATOMIC_ACQUIRE); }
 
 void ob_gameplay_tick(void)
@@ -606,6 +622,12 @@ void ob_gameplay_tick(void)
                 !instance_of(gp.pc, gp.pc_class)) {
                 gp.scanned = now; gp_scan();
             }
+            /* The world pauses when the back screen or the pause menu opens, with a new movie: look for it at
+             * once, or the touch pad would hide until the next scan because of the pause alone. */
+            static int was_paused;
+            int paused = world_paused();
+            if (paused && !was_paused && gp.scanned != now) { gp.scanned = now; gp_scan(); }
+            was_paused = paused;
             state = 0;
             if (!instance_of(gp.pc, gp.pc_class)) state |= OB_STATE_NO_PLAYER;
             else {
@@ -632,7 +654,7 @@ void ob_gameplay_tick(void)
                     /* The back screen (map, Enigma, WayneTech, Riddler wheel puzzles) is driven by the pad's
                      * buttons, some of which the mouse cannot reach (stick clicks turn the wheels, the triggers
                      * zoom the map): the touch pad stays there. Only the front end and the pause menu hide it. */
-                    if (gp.back_class && class_chain_has(at(menu_movie + ob.cls), gp.back_class)) { back_screen = 1; continue; }
+                    if (is_back_screen(menu_movie)) { back_screen = 1; continue; }
                     state |= OB_STATE_MENU;
                     break;
                 }
@@ -644,8 +666,7 @@ void ob_gameplay_tick(void)
                     menu_movie = gp.movies[i];
                     state |= OB_STATE_MENU;
                 }
-            for (int i = 0; i < gp.world_count && !back_screen; ++i)
-                if (instance_of(gp.worlds[i], gp.world_class) && at(gp.worlds[i] + gp.pauser)) { state |= OB_STATE_PAUSED; break; }
+            if (paused && !back_screen) state |= OB_STATE_PAUSED;
             /* The back screen has no camera: its right stick turns the Riddler wheels (Enigma) and scrolls, held
              * like a stick, so the touch pad's right side becomes a floating stick there, as in the sequencer. */
             if (back_screen) state |= OB_STATE_MINIGAME;
@@ -657,11 +678,17 @@ void ob_gameplay_tick(void)
     static uint32_t logged_movie;
     if (menu_movie != logged_movie) {
         logged_movie = menu_movie;
-        char movie[64] = "", movie_class[64] = "";
+        char movie[64] = "", movie_class[64] = "", parents[256] = "", parent[64];
         if (menu_movie) {
             ob_object_name(menu_movie, movie, sizeof movie);
             ob_object_name(ob_class(menu_movie), movie_class, sizeof movie_class);
-            void_log("[objects] focused movie %s %s", movie_class, movie);
+            size_t length = 0;
+            for (uint32_t c = at(ob_class(menu_movie) + ob.super); c && c != gp.gfx_class && length < sizeof parents - 70;
+                 c = at(c + ob.super)) {
+                if (!ob_object_name(c, parent, sizeof parent)) break;
+                length += snprintf(parents + length, sizeof parents - length, " < %s", parent);
+            }
+            void_log("[objects] focused movie %s %s%s", movie_class, movie, parents);
         }
     }
     int before = __atomic_exchange_n(&gameplay_state, state, __ATOMIC_ACQ_REL);
