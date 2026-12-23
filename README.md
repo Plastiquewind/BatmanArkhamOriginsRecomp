@@ -129,6 +129,10 @@ and attaches it to the latest release.
 3. **Play**. The launcher's pages set the renderer, the game language, the frame rate limit and FPS counter, the
    touch controls, their opacity and rumble, and the crash monitor. The game's settings, saves and logs are in
    `Android/data/com.arkhamoriginsrecomp.port/files/userdata` (`arkhamorigins.log`).
+4. **Settings in the game.** Swipe the handle at the edge of the screen inwards, hold Select (Back) on a gamepad, or
+   press Android's Back key: a settings menu opens over the game, which stands still meanwhile. The frame rate
+   limit, FPS counter, on-screen controls and rumble change at once, and the on-screen pad's buttons can be moved
+   and resized. Back, B or a tap beside the menu closes it. A keyboard's Escape key still goes to the game.
 
 ## Repository layout
 
