@@ -44,6 +44,7 @@ python tools/make_origins_catalog.py [--module origins|msvcr100|msvcp100]
 python tools/lift_origins.py [--module origins]
 python tools/gen_steam.py; python tools/port_steam.py        # after a Steam emulation change: android/game/steam.c
 python ext/android-port-build/tools/make_pe_tables.py         # after any lift
+python ext/android-port-native-libs/tools/fetch_panvk.py      # once: the PanVK driver for Mali GPUs
 python ext/android-port-build/tools/build_apk.py              # build/apk/arkhamorigins.apk
 ```
 
