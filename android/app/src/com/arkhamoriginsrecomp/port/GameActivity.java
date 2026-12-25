@@ -253,6 +253,12 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         fpsLimit = fpsLimit();
         android.util.Log.i(PortConfig.LOG_TAG, "frame rate limit " + fpsLimit + " fps (option " + android.system.Os.getenv("PORT_OPTION_FPS_LIMIT")
             + "), screen rate " + displayRateFor(fpsLimit) + " Hz");
+        /* DXVK on PanVK: shadow volumes limit their render pass to the tiles they can touch (panvk_tuning.h), as in the
+           Arkham City port (same engine family). Not measured in this game yet; userdata/env.txt can say otherwise. */
+        if ("dxvk-panvk".equals(renderer)) {
+            try { android.system.Os.setenv("VOID_SHADOW_VOLUME_BOXES", "1", true); }
+            catch (android.system.ErrnoException error) { android.util.Log.w(PortConfig.LOG_TAG, "PanVK setting: " + error); }
+        }
         int error = nativeConfigure(fpsLimit, getIntent().getIntExtra("queryWaitUs", 0), getIntent().getIntExtra("precacheWaitUs", 50), false);
         if (error == 0) error = nativeStart(userdata.getAbsolutePath(), renderer, false, displayWidth, displayHeight, 0);
         if (error != 0) { refuse(say("Could not start the game thread: ", "Не удалось запустить игровой поток: ",
