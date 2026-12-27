@@ -39,7 +39,81 @@
         }
       },
       "native-licenses/"
-    ]
+    ],
+    "steam": {
+      "appId": 209000,
+      "depots": {
+        "game": [
+          209001
+        ]
+      },
+      "tested": {
+        "209001": "3461941926504860294",
+        "209002": "5279375398140027418",
+        "209003": "6072903106311597909",
+        "209004": "6962761681899419745",
+        "209005": "8862212808483926542",
+        "209006": "5317034876422030410"
+      },
+      "voices": {
+        "part": "game",
+        "base": "English",
+        "note": {
+          "en": "Texts come in every language.",
+          "ru": "Тексты есть на всех языках.",
+          "de": "Die Texte sind in allen Sprachen dabei.",
+          "pl": "Teksty są we wszystkich językach."
+        },
+        "option": "game_language",
+        "packs": [
+          {
+            "id": "FRA",
+            "title": "Français",
+            "depots": [
+              209003
+            ],
+            "path": "SinglePlayer/BmGame/CookedPCConsole/French(France)/",
+            "size": 765371451
+          },
+          {
+            "id": "DEU",
+            "title": "Deutsch",
+            "depots": [
+              209004
+            ],
+            "path": "SinglePlayer/BmGame/CookedPCConsole/German/",
+            "size": 805454971
+          },
+          {
+            "id": "ITA",
+            "title": "Italiano",
+            "depots": [
+              209005
+            ],
+            "path": "SinglePlayer/BmGame/CookedPCConsole/Italian/",
+            "size": 788987452
+          },
+          {
+            "id": "ESM",
+            "title": "Español (Latinoamérica)",
+            "depots": [
+              209002
+            ],
+            "path": "SinglePlayer/BmGame/CookedPCConsole/Spanish(Mexico)/",
+            "size": 819409909
+          },
+          {
+            "id": "POR",
+            "title": "Português (Brasil)",
+            "depots": [
+              209006
+            ],
+            "path": "SinglePlayer/BmGame/CookedPCConsole/Portuguese(Brazil)/",
+            "size": 773946843
+          }
+        ]
+      }
+    }
   },
   "theme": {
     "background": [
@@ -95,6 +169,10 @@
             "SinglePlayer/BmGame/Localization/",
             "SinglePlayer/BmGame/Config/",
             "SinglePlayer/Engine/Config/"
+          ],
+          "needed": [
+            "SinglePlayer/BmGame/",
+            "SinglePlayer/Engine/"
           ],
           "mount": true
         }
