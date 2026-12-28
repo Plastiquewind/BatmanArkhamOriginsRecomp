@@ -1,6 +1,7 @@
 """Write analysis/<module>.functions.json for the lift: function starts from the module's disassembly, with the
 executable's gap seeds added, and starts inside the image's data directories dropped, as are the module's
-"false_starts" in config/modules.json (starts that split a switch function and leave its cases unlifted).
+"false_starts" in config/modules.json (starts that split a switch function and leave its cases unlifted). The
+module's "missed_starts" there (functions reached only through pointers the disassembly does not follow) are added.
 
 The executable reads analysis/functions_aug.json (augmented) and analysis/seeds_gaps.json; the DLLs read
 analysis/<module>_functions.json from disasm32. Catalogs are derived from the player's own game, so they stay
@@ -40,12 +41,12 @@ def as_int(value):
     return int(value, 0) if isinstance(value, str) else value
 
 
-def false_starts(name):
-    """The module's false_starts from config/modules.json."""
+def declared_starts(name, key):
+    """The module's false_starts or missed_starts from config/modules.json."""
     config = json.loads((ROOT / "config/modules.json").read_text(encoding="utf-8"))
     for spec in config["modules"]:
         if spec["name"] == name:
-            return {as_int(a) for a in spec.get("false_starts", [])}
+            return {as_int(a) for a in spec.get(key, [])}
     return set()
 
 
@@ -69,14 +70,16 @@ def build(name):
     if seed_file and (ANALYSIS / seed_file).exists():
         seeds = json.loads((ANALYSIS / seed_file).read_text(encoding="utf-8"))
         starts |= {as_int(s) for s in seeds}
+    missed = declared_starts(name, "missed_starts") - starts
+    starts |= missed
     spans = data_ranges(file, base)
     dropped = {a for a in starts if any(lo <= a < hi for lo, hi in spans)}
     starts -= dropped
-    false = false_starts(name) & starts
+    false = declared_starts(name, "false_starts") & starts
     starts -= false
     out = {"functions": [{"address": a} for a in sorted(starts)], "extents": [list(e) for e in extents]}
     (ANALYSIS / f"{name}.functions.json").write_text(json.dumps(out), encoding="utf-8")
-    print(f"{name}: starts {len(starts)}, dropped inside data directories {len(dropped)}, false starts dropped {len(false)}, extents {len(extents)}")
+    print(f"{name}: starts {len(starts)}, dropped inside data directories {len(dropped)}, false starts dropped {len(false)}, missed starts added {len(missed)}, extents {len(extents)}")
 
 
 def main():
