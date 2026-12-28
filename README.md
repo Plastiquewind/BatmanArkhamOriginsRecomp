@@ -134,7 +134,8 @@ and attaches it to the latest release.
 1. Install the APK (Android 11+, arm64-v8a): `adb install -r --no-incremental build/apk/arkhamorigins.apk`.
 2. Copy the installed Steam game's folder, the one that holds `SinglePlayer`, to the device, for example to
    `/sdcard/ArkhamOrigins/game`, or pack it into a ZIP. `Online` and `SinglePlayer/Binaries/Win32` are not needed.
-   In the launcher choose the folder or the ZIP on the **Game** page.
+   In the launcher choose the folder or the ZIP on the **Game** page. Or let the launcher download the game, see
+   [Steam](#steam-optional).
 3. **Play**. The launcher's pages set the renderer, the game language, the frame rate limit and FPS counter, the
    touch controls, their opacity and rumble, and the crash monitor. The game's settings, saves and logs are in
    `Android/data/com.arkhamoriginsrecomp.port/files/userdata` (`arkhamorigins.log`).
@@ -142,6 +143,30 @@ and attaches it to the latest release.
    press Android's Back key: a settings menu opens over the game, which stands still meanwhile. The frame rate
    limit, FPS counter, on-screen controls and rumble change at once, and the on-screen pad's buttons can be moved
    and resized. Back, B or a tap beside the menu closes it. A keyboard's Escape key still goes to the game.
+
+## Steam (optional)
+
+The port runs without a Steam account. If you sign in on the launcher's **Game** page, you also get:
+
+- **Steam Cloud saves.** Before the game starts, the launcher fetches newer saves; after you quit, it sends yours. If saves
+  changed both on this device and in Steam Cloud, it asks which to go on with and keeps a copy of the others.
+- **Download from Steam.** Instead of copying the game from a PC, the launcher can download it (about 12 GB) to
+  `/sdcard/ArkhamOrigins/game` or a folder you choose. It waits for Wi-Fi unless you allow mobile data, and can be paused.
+- **Voices in other languages, from Steam.** French, German, Italian, Spanish (Latin America) and Portuguese (Brazil) can be
+  downloaded with the game, or added later with **Voices…** on the **Game** page. Choose the same language under **Game
+  language**. Without Steam, the game speaks another language only if its voice files are in the folder you copied.
+
+Your Steam account must own the game; a copy lent through Steam Families does not count.
+
+**Signing in.** Choose **Sign in to Steam…** and scan the QR code with the Steam app on another phone or tablet, under
+Steam Guard. The launcher never asks for your account name or password. The sign-in is stored encrypted on the device until
+you sign out.
+
+**Good to know.** Quit the game from its own menu: some devices stop the whole app when you swipe it away, and the saves are
+then sent the next time you open the launcher. Copies of replaced saves are in `SteamCloud.backup` and
+`SteamCloud.conflicts`, beside the `SteamCloud` folder in `userdata`. Steam achievements are not supported.
+
+This is not affiliated with or endorsed by Valve.
 
 ## Repository layout
 
